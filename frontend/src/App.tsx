@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 type Batch = {
@@ -11,11 +11,55 @@ type Batch = {
   harvestDate: string
   destination: string
 }
+type SupplyChainEvent = {
+  id: string
+  batchId: string
+  actor: string
+  location: string
+  action: string
+  timestamp: string
+}
 
 function App() {
-  const [batches, setBatches] = useState<Batch[]>([])
+  const [batches, setBatches] = useState<Batch[]>(() => {
+  const savedBatches = localStorage.getItem('knowyourchow_batches')
+
+  if (savedBatches) {
+    try {
+      return JSON.parse(savedBatches) as Batch[]
+    } catch {
+      return []
+    }
+  }
+
+  return []
+})
+
+  useEffect(() => {
+  localStorage.setItem('knowyourchow_batches', JSON.stringify(batches))
+}, [batches])
+
   const [showBatchForm, setShowBatchForm] = useState(false)
-  
+ const [events, setEvents] = useState<SupplyChainEvent[]>(() => {
+  const savedEvents = localStorage.getItem('knowyourchow_events')
+
+  if (savedEvents) {
+    try {
+      return JSON.parse(savedEvents) as SupplyChainEvent[]
+    } catch {
+      return []
+    }
+  }
+
+  return []
+})
+
+useEffect(() => {
+  localStorage.setItem('knowyourchow_events', JSON.stringify(events))
+}, [events])
+
+  const [showTrackingForm, setShowTrackingForm] = useState(false)
+
   return (
     <div className="app-container">
       <aside className="sidebar">
@@ -36,7 +80,12 @@ function App() {
   ＋ Register Batch
 </button>
           <a className="nav-link" href="#">＋ Register Batch</a>
-          <a className="nav-link" href="#">↗ Supply Chain</a>
+          <button
+  className="nav-link"
+  onClick={() => setShowTrackingForm(true)}
+>
+  ↗ Supply Chain
+</button>
           <a className="nav-link" href="#">⌕ Verify Product</a>
           <a className="nav-link" href="#">⚑ Incident Reports</a>
         </nav>
@@ -120,6 +169,74 @@ function App() {
         <button
           type="button"
           onClick={() => setShowBatchForm(false)}
+        >
+          Cancel
+        </button>
+      </div>
+    </form>
+  </section>
+)}
+
+{showTrackingForm && (
+  <section className="panel batch-form">
+    <h3>Record Supply Chain Activity</h3>
+    <p>Record a custody or movement event for a registered batch.</p>
+
+    <form
+      onSubmit={(event) => {
+        event.preventDefault()
+
+        const formData = new FormData(event.currentTarget)
+
+        const newEvent: SupplyChainEvent = {
+          id: `EVENT-${Date.now()}`,
+          batchId: String(formData.get('batchId')),
+          actor: String(formData.get('actor')),
+          location: String(formData.get('location')),
+          action: String(formData.get('action')),
+          timestamp: new Date().toISOString(),
+        }
+
+        setEvents((currentEvents) => [...currentEvents, newEvent])
+        setShowTrackingForm(false)
+      }}
+    >
+      <label>
+        Select batch
+        <select name="batchId" required>
+          {batches.map((batch) => (
+            <option key={batch.id} value={batch.id}>
+              {batch.id} - {batch.product}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label>
+        Person or organisation responsible
+        <input name="actor" placeholder="Enter transporter or retailer" required />
+      </label>
+
+      <label>
+        Current location
+        <input name="location" placeholder="Enter location" required />
+      </label>
+
+      <label>
+        Supply chain action
+        <select name="action" required>
+          <option value="">Select an action</option>
+          <option value="Collected from farm">Collected from farm</option>
+          <option value="In transit">In transit</option>
+          <option value="Received at destination">Received at destination</option>
+        </select>
+      </label>
+
+      <div className="form-actions">
+        <button type="submit">Save Tracking Event</button>
+        <button
+          type="button"
+          onClick={() => setShowTrackingForm(false)}
         >
           Cancel
         </button>
@@ -244,6 +361,39 @@ function App() {
   )}
 </section>
 
+<section className="panel batches-panel">
+  <h3>Supply Chain History</h3>
+
+  {events.length === 0 ? (
+    <p>No supply-chain events recorded yet.</p>
+  ) : (
+    <div className="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Batch ID</th>
+            <th>Action</th>
+            <th>Responsible Person</th>
+            <th>Location</th>
+            <th>Date & Time</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {events.map((item) => (
+            <tr key={item.id}>
+              <td>{item.batchId}</td>
+              <td>{item.action}</td>
+              <td>{item.actor}</td>
+              <td>{item.location}</td>
+              <td>{new Date(item.timestamp).toLocaleString()}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</section>
 
         <footer className="page-footer">
           KnowYourChow (KURC) · Hackathon MVP · Stellar Network integration pending
