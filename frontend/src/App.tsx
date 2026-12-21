@@ -1,5 +1,5 @@
-
 import { useEffect, useState } from 'react'
+import { QRCodeSVG } from 'qrcode.react'
 import './App.css'
 
 type Batch = {
@@ -61,6 +61,7 @@ useEffect(() => {
   const [showTrackingForm, setShowTrackingForm] = useState(false)
   const [showVerifyForm, setShowVerifyForm] = useState(false)
   const [verifiedBatch, setVerifiedBatch] = useState<Batch | null>(null)
+  const [qrBatch, setQrBatch] = useState<Batch | null>(null)
   const [verificationSearched, setVerificationSearched] = useState(false)
 
   return (
@@ -446,25 +447,62 @@ useEffect(() => {
             <th>Origin</th>
             <th>Quantity</th>
             <th>Destination</th>
+            <th>QR Code</th>
           </tr>
         </thead>
 
         <tbody>
-          {batches.map((batch) => (
-            <tr key={batch.id}>
-              <td>{batch.id}</td>
-              <td>{batch.product}</td>
-              <td>{batch.farmerName}</td>
-              <td>{batch.farmLocation}</td>
-              <td>{batch.quantity} kg</td>
-              <td>{batch.destination}</td>
-            </tr>
-          ))}
+         
+{batches.map((batch) => (
+  <tr key={batch.id}>
+    <td>{batch.id}</td>
+    <td>{batch.product}</td>
+    <td>{batch.farmerName}</td>
+    <td>{batch.farmLocation}</td>
+    <td>{batch.quantity} kg</td>
+    <td>{batch.destination}</td>
+    <td>
+      <button
+        type="button"
+        onClick={() => setQrBatch(batch)}
+      >
+        Generate QR
+      </button>
+    </td>
+  </tr>
+))}
+
         </tbody>
       </table>
     </div>
   )}
 </section>
+
+{qrBatch && (
+  <section className="panel batches-panel">
+    <h3>Product QR Code</h3>
+
+    <p>Batch ID: {qrBatch.id}</p>
+
+    <div className="qr-display">
+      <QRCodeSVG
+        value={qrBatch.id}
+        size={220}
+        level="H"
+      />
+    </div>
+
+    <p>Scan this code to identify the food batch.</p>
+
+    <button
+      type="button"
+      onClick={() => setQrBatch(null)}
+    >
+      Close QR Code
+    </button>
+  </section>
+)}
+
 
 <section className="panel batches-panel">
   <h3>Supply Chain History</h3>
