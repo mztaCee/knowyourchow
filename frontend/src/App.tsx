@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { supabase } from './supabase'
 import { QRCodeSVG } from 'qrcode.react'
 import './App.css'
 
@@ -63,6 +64,24 @@ useEffect(() => {
   const [verifiedBatch, setVerifiedBatch] = useState<Batch | null>(null)
   const [qrBatch, setQrBatch] = useState<Batch | null>(null)
   const [verificationSearched, setVerificationSearched] = useState(false)
+
+  useEffect(() => {
+  async function testConnection() {
+    const { data, error } = await supabase
+      .from('batches')
+      .select('id')
+      .limit(1)
+
+    if (error) {
+      console.error('Supabase connection failed:', error.message)
+      return
+    }
+
+    console.log('Supabase connection successful!', data)
+  }
+
+  testConnection()
+}, [])
 
   return (
     <div className="app-container">
