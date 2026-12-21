@@ -59,6 +59,9 @@ useEffect(() => {
 }, [events])
 
   const [showTrackingForm, setShowTrackingForm] = useState(false)
+  const [showVerifyForm, setShowVerifyForm] = useState(false)
+  const [verifiedBatch, setVerifiedBatch] = useState<Batch | null>(null)
+  const [verificationSearched, setVerificationSearched] = useState(false)
 
   return (
     <div className="app-container">
@@ -245,6 +248,102 @@ useEffect(() => {
   </section>
 )}
 
+{showVerifyForm && (
+  <section className="panel batch-form">
+    <h3>Verify a Food Product</h3>
+    <p>Enter the batch ID to view its traceability information.</p>
+
+    <form
+      onSubmit={(event) => {
+        event.preventDefault()
+
+        const formData = new FormData(event.currentTarget)
+        const batchId = String(formData.get('batchId')).trim()
+
+        const foundBatch = batches.find(
+          (batch) => batch.id === batchId
+        )
+
+        setVerifiedBatch(foundBatch ?? null)
+        setVerificationSearched(true)
+      }}
+    >
+      <label>
+        Enter batch ID
+        <input
+          name="batchId"
+          placeholder="Example: KURC-179..."
+          required
+        />
+      </label>
+
+      <div className="form-actions">
+        <button type="submit">Verify Product</button>
+
+        <button
+          type="button"
+          onClick={() => {
+            setShowVerifyForm(false)
+            setVerifiedBatch(null)
+            setVerificationSearched(false)
+          }}
+        >
+          Close
+        </button>
+      </div>
+    </form>
+
+    {verificationSearched && (
+      verifiedBatch ? (
+        <div className="verification-result">
+          <h3>Product Record Found</h3>
+          <p><strong>Batch ID:</strong> {verifiedBatch.id}</p>
+          <p><strong>Product:</strong> {verifiedBatch.product}</p>
+          <p><strong>Farmer:</strong> {verifiedBatch.farmerName}</p>
+          <p><strong>Origin:</strong> {verifiedBatch.farmLocation}</p>
+          <p><strong>Quantity:</strong> {verifiedBatch.quantity} kg</p>
+          <p><strong>Harvest date:</strong> {verifiedBatch.harvestDate}</p>
+          <p><strong>Destination:</strong> {verifiedBatch.destination}</p>
+
+<h4>Supply Chain Journey</h4>
+
+{events.filter((item) => item.batchId === verifiedBatch.id).length === 0 ? (
+  <p>No supply-chain history available for this batch.</p>
+) : (
+  <div className="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Action</th>
+          <th>Responsible Person</th>
+          <th>Location</th>
+          <th>Date & Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        {events
+          .filter((item) => item.batchId === verifiedBatch.id)
+          .map((item) => (
+            <tr key={item.id}>
+              <td>{item.action}</td>
+              <td>{item.actor}</td>
+              <td>{item.location}</td>
+              <td>{new Date(item.timestamp).toLocaleString()}</td>
+            </tr>
+          ))}
+      </tbody>
+    </table>
+  </div>
+)}
+
+        </div>
+      ) : (
+        <p>No matching batch was found. Check the batch ID and try again.</p>
+      )
+    )}
+  </section>
+)}
+
 
         <section className="welcome-banner">
           <div>
@@ -282,44 +381,50 @@ useEffect(() => {
         </section>
 
         <section className="content-grid">
-          <div className="panel">
-            <div className="panel-heading">
-              <h3>Recent Supply Chain Activity</h3>
-              <span>Demo data</span>
-            </div>
+          
+<div className="panel">
+  <div className="panel-heading">
+    <h3>Recent Supply Chain Activity</h3>
+    <span>Live updates</span>
+  </div>
 
-            <div className="activity-item">
-              <div className="activity-icon">🌾</div>
-              <div>
-                <strong>Farm origin</strong>
-                <p>Tomato production · Kano</p>
-              </div>
-              <small>Origin</small>
-            </div>
+  {events.length === 0 ? (
+    <p>No supply-chain activity recorded yet.</p>
+  ) : (
+    events
+      .slice()
+      .reverse()
+      .slice(0, 3)
+      .map((item) => (
+        <div className="activity-item" key={item.id}>
+          <div className="activity-icon">📦</div>
 
-            <div className="activity-item">
-              <div className="activity-icon">🚚</div>
-              <div>
-                <strong>Transportation</strong>
-                <p>Tomato shipment · Kano to Abuja</p>
-              </div>
-              <small>Transit</small>
-            </div>
-
-            <div className="activity-item">
-              <div className="activity-icon">🏪</div>
-              <div>
-                <strong>Destination</strong>
-                <p>Retail market · Abuja</p>
-              </div>
-              <small>Pending</small>
-            </div>
+          <div>
+            <strong>{item.action}</strong>
+            <p>{item.actor} · {item.location}</p>
           </div>
+
+          <small>
+            {new Date(item.timestamp).toLocaleTimeString([], {
+              hour: '2-digit',
+              minute: '2-digit',
+            })}
+          </small>
+        </div>
+      ))
+  )}
+</div>
+
 
           <div className="panel quick-actions">
             <h3>Quick Actions</h3>
             <button type="button">＋ Register a new batch</button>
-            <button type="button">⌕ Verify a product</button>
+            <button
+  type="button"
+  onClick={() => setShowVerifyForm(true)}
+>
+  ⌕ Verify a product
+</button>
             <button type="button">⚑ Report a food safety issue</button>
           </div>
         </section>
