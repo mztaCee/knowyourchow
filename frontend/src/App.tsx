@@ -1,3 +1,5 @@
+import { useAuth } from './AuthContext'
+import Login from './Login'
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import { QRCodeSVG } from 'qrcode.react'
@@ -22,23 +24,36 @@ type SupplyChainEvent = {
 }
 
 function App() {
-  const [batches, setBatches] = useState<Batch[]>(() => {
-  const savedBatches = localStorage.getItem('knowyourchow_batches')
+  const { user, role, loading } = useAuth()
+ const [batches, setBatches] = useState<Batch[]>([])
 
-  if (savedBatches) {
-    try {
-      return JSON.parse(savedBatches) as Batch[]
-    } catch {
-      return []
+ useEffect(() => {
+  async function loadBatches() {
+    const { data, error } = await supabase
+      .from('batches')
+      .select('*')
+      .order('created_at', { ascending: false })
+
+    if (error) {
+      console.error('Failed to load batches:', error.message)
+      return
     }
+
+    const loadedBatches: Batch[] = (data ?? []).map((batch) => ({
+      id: batch.id,
+      product: batch.product,
+      farmerName: batch.farmer_name,
+      farmLocation: batch.farm_location,
+      quantity: Number(batch.quantity),
+      harvestDate: batch.harvest_date,
+      destination: batch.destination,
+    }))
+
+    setBatches(loadedBatches)
   }
 
-  return []
-})
-
-  useEffect(() => {
-  localStorage.setItem('knowyourchow_batches', JSON.stringify(batches))
-}, [batches])
+  loadBatches()
+}, [])
 
   const [showBatchForm, setShowBatchForm] = useState(false)
  const [events, setEvents] = useState<SupplyChainEvent[]>(() => {
@@ -82,6 +97,23 @@ useEffect(() => {
 
   testConnection()
 }, [])
+
+if (loading) {
+  return <div>Loading KnowYourChow...</div>
+}
+
+if (!user) {
+  return <Login />
+}
+
+if (!role) {
+  return (
+    <div className="app-container">
+      <h2>Access restricted</h2>
+      <p>Your account does not have an authorised operator role.</p>
+    </div>
+  )
+}
 
   return (
     <div className="app-container">
@@ -138,7 +170,7 @@ useEffect(() => {
     <p>Enter product information to create a traceability record.</p>
 
     <form
-      onSubmit={(event) => {
+      onSubmit={async (event) =>  {
         event.preventDefault()
 
         const formData = new FormData(event.currentTarget)
@@ -152,6 +184,22 @@ useEffect(() => {
           harvestDate: String(formData.get('harvestDate')),
           destination: String(formData.get('destination')),
         }
+
+        const { error } = await supabase.from('batches').insert({
+  id: newBatch.id,
+  product: newBatch.product,
+  farmer_name: newBatch.farmerName,
+  farm_location: newBatch.farmLocation,
+  quantity: newBatch.quantity,
+  harvest_date: newBatch.harvestDate,
+  destination: newBatch.destination,
+})
+
+if (error) {
+  console.error('Failed to save batch:', error)
+  alert(`Could not save batch: ${error.message}`)
+  return
+}
 
         setBatches((currentBatches) => [...currentBatches, newBatch])
         setShowBatchForm(false)

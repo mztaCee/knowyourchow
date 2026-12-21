@@ -1,0 +1,70 @@
+
+import { useState } from 'react'
+import { useAuth } from './AuthContext'
+
+export default function Login() {
+  const { signIn } = useAuth()
+
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
+
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setError('')
+    setSubmitting(true)
+
+    try {
+      await signIn(email, password)
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'Login failed. Please try again.',
+      )
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
+  return (
+    <main className="login-container">
+      <section className="login-card">
+        <h1>KnowYourChow</h1>
+        <p>Food Traceability Platform</p>
+
+        <h2>Operator Login</h2>
+        <p>Sign in to manage food batches and supply-chain records.</p>
+
+        <form onSubmit={handleSubmit}>
+          <label>
+            Email address
+            <input
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="Enter your email"
+              required
+            />
+          </label>
+
+          <label>
+            Password
+            <input
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="Enter your password"
+              required
+            />
+          </label>
+
+          {error && <p role="alert" className="login-error">{error}</p>}
+
+          <button type="submit" disabled={submitting}>
+            {submitting ? 'Signing in...' : 'Sign in'}
+          </button>
+        </form>
+      </section>
+    </main>
+  )
+}
