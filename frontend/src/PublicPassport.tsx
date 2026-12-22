@@ -28,6 +28,7 @@ export default function PublicPassport({
 }) {
   const [batch, setBatch] = useState<Batch | null>(null)
   const [events, setEvents] = useState<SupplyChainEvent[]>([])
+  const [incidents, setIncidents] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -62,6 +63,18 @@ export default function PublicPassport({
         setEvents(eventData ?? [])
       }
 
+      const { data: incidentData, error: incidentError } = await supabase
+  .from('incident_reports')
+  .select('*')
+  .eq('batch_id', batchId)
+  .order('created_at', { ascending: false })
+
+if (incidentError) {
+  console.error('Could not load incident reports:', incidentError.message)
+} else {
+  setIncidents(incidentData ?? [])
+}
+
       setLoading(false)
     }
 
@@ -87,6 +100,39 @@ export default function PublicPassport({
       <section className="panel batches-panel">
         <h1>KnowYourChow</h1>
         <p>Public Food Product Passport</p>
+
+{incidents.length > 0 && (
+  <section className="panel incident-alert">
+    <h2>⚠️ Food Safety Alert</h2>
+
+    <p>
+      One or more food-safety incidents have been reported
+      for this batch.
+    </p>
+
+    {incidents.map((incident) => (
+      <div key={incident.id}>
+        <h3>{incident.incident_type}</h3>
+
+        <p><strong>Status:</strong> {incident.status}</p>
+
+        <p><strong>Location:</strong> {incident.location}</p>
+
+        <p><strong>Description:</strong> {incident.description}</p>
+
+        <p>
+          <strong>Date reported:</strong>{' '}
+          {new Date(incident.created_at).toLocaleString()}
+        </p>
+      </div>
+    ))}
+
+    <p>
+      Note: An incident report is not proof of confirmed
+      contamination. Check the current investigation status.
+    </p>
+  </section>
+)}
 
         <h2>{batch.product}</h2>
 

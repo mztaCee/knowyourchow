@@ -23,11 +23,21 @@ type SupplyChainEvent = {
   action: string
   timestamp: string
 }
+type IncidentReport = {
+  id: string
+  batchId: string
+  incidentType: string
+  description: string
+  location: string
+  status: string
+  createdAt: string
+}
 
 function App() {
   const { user, role, loading } = useAuth()
   const batchIdFromUrl = new URLSearchParams(window.location.search).get('batch')
  const [batches, setBatches] = useState<Batch[]>([])
+ const [incidents, setIncidents] = useState<IncidentReport[]>([])
 
  useEffect(() => {
   async function loadBatches() {
@@ -57,6 +67,35 @@ function App() {
   loadBatches()
 }, [])
 
+useEffect(() => {
+  async function loadIncidents() {
+    const { data, error } = await supabase
+      .from('incident_reports')
+      .select('*')
+      .order('created_at', { ascending: false })
+
+    if (error) {
+      console.error('Failed to load incidents:', error.message)
+      return
+    }
+
+    const loadedIncidents: IncidentReport[] = (data ?? []).map((incident) => ({
+      id: incident.id,
+      batchId: incident.batch_id,
+      incidentType: incident.incident_type,
+      description: incident.description,
+      location: incident.location,
+      status: incident.status,
+      createdAt: incident.created_at,
+    }))
+
+    setIncidents(loadedIncidents)
+  }
+
+  loadIncidents()
+}, [])
+
+
   const [showBatchForm, setShowBatchForm] = useState(false)
  const [events, setEvents] = useState<SupplyChainEvent[]>(() => {
   const savedEvents = localStorage.getItem('knowyourchow_events')
@@ -77,6 +116,7 @@ useEffect(() => {
 }, [events])
 
   const [showTrackingForm, setShowTrackingForm] = useState(false)
+  const [showIncidentForm, setShowIncidentForm] = useState(false)
   const [showVerifyForm, setShowVerifyForm] = useState(false)
   const [verifiedBatch, setVerifiedBatch] = useState<Batch | null>(null)
   const [qrBatch, setQrBatch] = useState<Batch | null>(null)
@@ -148,7 +188,13 @@ if (!role) {
   ↗ Supply Chain
 </button>
           <a className="nav-link" href="#">⌕ Verify Product</a>
-          <a className="nav-link" href="#">⚑ Incident Reports</a>
+          <button
+  className="nav-link"
+  type="button"
+  onClick={() => setShowIncidentForm(true)}
+>
+  🚩 Incident Reports
+</button>
         </nav>
 
         <div className="sidebar-footer">
@@ -336,6 +382,106 @@ if (error) {
     </form>
   </section>
 )}
+
+
+{showIncidentForm && (
+  <section className="panel">
+    <h2>Report Food Safety Incident</h2>
+    <p>Report a suspected food-safety issue linked to a registered batch.</p>
+
+    <form
+      onSubmit={async (event) => {
+        event.preventDefault()
+
+        const form = event.currentTarget
+        const formData = new FormData(form)
+
+        const newIncident: IncidentReport = {
+          id: `INC-${Date.now()}`,
+          batchId: String(formData.get('batchId')),
+          incidentType: String(formData.get('incidentType')),
+          description: String(formData.get('description')),
+          location: String(formData.get('location')),
+          status: 'Under Investigation',
+          createdAt: new Date().toISOString(),
+        }
+
+        const { error } = await supabase
+          .from('incident_reports')
+          .insert({
+            id: newIncident.id,
+            batch_id: newIncident.batchId,
+            incident_type: newIncident.incidentType,
+            description: newIncident.description,
+            location: newIncident.location,
+            status: newIncident.status,
+          })
+
+        if (error) {
+          alert(`Could not submit incident: ${error.message}`)
+          return
+        }
+
+        setIncidents((current) => [newIncident, ...current])
+        form.reset()
+        setShowIncidentForm(false)
+        alert('Incident report submitted successfully.')
+      }}
+    >
+      <label>
+        Affected batch
+        <select name="batchId" required defaultValue="">
+          <option value="" disabled>Select a batch</option>
+          {batches.map((batch) => (
+            <option key={batch.id} value={batch.id}>
+              {batch.product} — {batch.id}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label>
+        Incident type
+        <select name="incidentType" required defaultValue="">
+          <option value="" disabled>Select incident type</option>
+          <option value="Suspected contamination">Suspected contamination</option>
+          <option value="Spoilage">Spoilage</option>
+          <option value="Damaged packaging">Damaged packaging</option>
+          <option value="Other food safety concern">Other food safety concern</option>
+        </select>
+      </label>
+
+      <label>
+        Incident location
+        <input
+          name="location"
+          type="text"
+          placeholder="e.g. Abuja, Nigeria"
+          required
+        />
+      </label>
+
+      <label>
+        Description
+        <textarea
+          name="description"
+          placeholder="Describe the suspected food safety issue..."
+          required
+          rows={4}
+        />
+      </label>
+
+      <button type="submit">Submit Incident Report</button>
+      <button
+        type="button"
+        onClick={() => setShowIncidentForm(false)}
+      >
+        Cancel
+      </button>
+    </form>
+  </section>
+)}
+
 
 {showVerifyForm && (
   <section className="panel batch-form">
@@ -618,6 +764,75 @@ if (error) {
               <td>{item.actor}</td>
               <td>{item.location}</td>
               <td>{new Date(item.timestamp).toLocaleString()}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</section>
+
+<section className="panel batches-panel">
+  <h3>Food Safety Incident Reports</h3>
+
+  {incidents.length === 0 ? (
+    <p>No incident reports recorded yet.</p>
+  ) : (
+    <div className="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Incident ID</th>
+            <th>Batch ID</th>
+            <th>Incident Type</th>
+            <th>Location</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Date Reported</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {incidents.map((incident) => (
+            <tr key={incident.id}>
+              <td>{incident.id}</td>
+              <td>{incident.batchId}</td>
+              <td>{incident.incidentType}</td>
+              <td>{incident.location}</td>
+              <td>{incident.description}</td>
+              <td>
+  <select
+    value={incident.status}
+    onChange={async (event) => {
+      const newStatus = event.target.value
+
+      const { error } = await supabase
+        .from('incident_reports')
+        .update({ status: newStatus })
+        .eq('id', incident.id)
+
+      if (error) {
+        alert(`Could not update status: ${error.message}`)
+        return
+      }
+
+      setIncidents((current) =>
+        current.map((item) =>
+          item.id === incident.id
+            ? { ...item, status: newStatus }
+            : item
+        )
+      )
+    }}
+  >
+    <option value="Under Investigation">Under Investigation</option>
+    <option value="Recall Issued">Recall Issued</option>
+    <option value="Resolved">Resolved</option>
+  </select>
+</td>
+              <td>
+                {new Date(incident.createdAt).toLocaleString()}
+              </td>
             </tr>
           ))}
         </tbody>
