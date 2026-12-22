@@ -1,5 +1,6 @@
 import { useAuth } from './AuthContext'
 import Login from './Login'
+import PublicPassport from './PublicPassport'
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import { QRCodeSVG } from 'qrcode.react'
@@ -25,6 +26,7 @@ type SupplyChainEvent = {
 
 function App() {
   const { user, role, loading } = useAuth()
+  const batchIdFromUrl = new URLSearchParams(window.location.search).get('batch')
  const [batches, setBatches] = useState<Batch[]>([])
 
  useEffect(() => {
@@ -102,6 +104,10 @@ if (loading) {
   return <div>Loading KnowYourChow...</div>
 }
 
+if (batchIdFromUrl) {
+  return <PublicPassport batchId={batchIdFromUrl} />
+}
+
 if (!user) {
   return <Login />
 }
@@ -134,7 +140,7 @@ if (!role) {
 >
   ＋ Register Batch
 </button>
-          <a className="nav-link" href="#">＋ Register Batch</a>
+          
           <button
   className="nav-link"
   onClick={() => setShowTrackingForm(true)}
@@ -254,7 +260,7 @@ if (error) {
     <p>Record a custody or movement event for a registered batch.</p>
 
     <form
-      onSubmit={(event) => {
+      onSubmit={async (event) =>  {
         event.preventDefault()
 
         const formData = new FormData(event.currentTarget)
@@ -267,6 +273,21 @@ if (error) {
           action: String(formData.get('action')),
           timestamp: new Date().toISOString(),
         }
+
+        const { error } = await supabase.from('supply_chain_events').insert({
+  id: newEvent.id,
+  batch_id: newEvent.batchId,
+  actor: newEvent.actor,
+  location: newEvent.location,
+  action: newEvent.action,
+  occurred_at: newEvent.timestamp,
+})
+
+if (error) {
+  console.error('Failed to save supply-chain event:', error)
+  alert(`Could not save event: ${error.message}`)
+  return
+}
 
         setEvents((currentEvents) => [...currentEvents, newEvent])
         setShowTrackingForm(false)
@@ -553,7 +574,7 @@ if (error) {
 
     <div className="qr-display">
       <QRCodeSVG
-        value={qrBatch.id}
+        value={`${window.location.origin}/?batch=${encodeURIComponent(qrBatch.id)}`}
         size={220}
         level="H"
       />
