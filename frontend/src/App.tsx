@@ -1,4 +1,5 @@
 import { useAuth } from './AuthContext'
+import WalletConnect from './WalletConnect'
 import Login from './Login'
 import PublicPassport from './PublicPassport'
 import { useEffect, useState } from 'react'
@@ -664,6 +665,7 @@ if (error) {
           </div>
         </section>
 
+<WalletConnect />
 
 <section className="panel batches-panel">
   <h3>Registered Food Batches</h3>

@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0",
+    "@stellar/varial-sdk": "^7.0.0",
     "@supabase/supabase-js": "^2.121.0",
     "qrcode.react": "^4.2.0",
     "react": "^19.3.1",
