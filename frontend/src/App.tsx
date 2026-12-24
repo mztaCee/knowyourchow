@@ -233,18 +233,19 @@ if (!role) {
   <span>Administrator</span>
   <div className="avatar">A</div>
   <button
-    className="logout-button"
-    onClick={async () => {
-      try {
-        await signOut()
-      } catch (error) {
-        console.error('Logout failed:', error)
-        alert('Unable to log out. Please try again.')
-      }
-    }}
-  >
-    Log out
-  </button>
+  className="logout-button"
+  onClick={async () => {
+    try {
+      await signOut()
+      setShowLogin(false)
+    } catch (error) {
+      console.error('Logout failed:', error)
+      alert('Unable to log out. Please try again.')
+    }
+  }}
+>
+  Log out
+</button>
 </div>
         </header>
 
