@@ -1,4 +1,6 @@
 
+
+
 .app-container {
   display: flex;
   min-height: 100vh;
@@ -7,12 +9,16 @@
   font-family: Arial, sans-serif;
 }
 
-/* Sidebar */
+
+/* Sidebar — KnowYourChow Modern Agriculture Design */
+
 .sidebar {
-  width: 250px;
+  width: 260px;
+  min-height: 100vh;
+  box-sizing: border-box;
   background: #123c2a;
-  color: white;
-  padding: 28px 20px;
+  color: #ffffff;
+  padding: 30px 18px 22px;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
@@ -23,16 +29,24 @@
   align-items: center;
   gap: 12px;
   margin-bottom: 55px;
+  padding: 0 8px;
 }
 
 .brand-icon {
-  font-size: 32px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #245b3d;
+  font-size: 25px;
 }
 
 .brand h2 {
-  color: white;
+  color: #ffffff;
   font-size: 17px;
-  margin: 0;
+  margin: 0 0 5px;
+  font-weight: 800;
 }
 
 .brand small {
@@ -42,33 +56,68 @@
 
 .nav-heading {
   color: #9bbba7;
-  font-size: 11px;
-  margin-bottom: 15px;
-  letter-spacing: 1px;
+  font-size: 10px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  padding: 0 12px;
+  letter-spacing: 1.5px;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
 }
 
 .nav-link {
-  display: block;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
   color: #d8e8dc;
-  text-decoration: none;
-  padding: 13px 12px;
-  margin-bottom: 7px;
-  border-radius: 7px;
+  font-family: inherit;
   font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .nav-link:hover,
 .nav-link.active {
   background: #286345;
-  color: white;
+  color: #ffffff;
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid #a7d7b5;
+  outline-offset: 2px;
 }
 
 .sidebar-footer {
   margin-top: auto;
-  padding-top: 35px;
+  padding: 30px 10px 0;
   color: #b8d4c2;
   font-size: 12px;
-  line-height: 1.6;
+  line-height: 1.7;
+}
+
+.sidebar-footer small {
+  color: #8fb69b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.sidebar-footer p {
+  margin-top: 9px;
 }
 
 /* Main content */
@@ -598,5 +647,104 @@
   .qr-display {
     max-width: 100%;
     padding: 12px;
+  }
+}
+
+
+/* Incident Report Form */
+
+.panel form:has(select[name="batchId"]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.panel form:has(select[name="batchId"]) label {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #254333;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.panel form:has(select[name="batchId"]) input,
+.panel form:has(select[name="batchId"]) select,
+.panel form:has(select[name="batchId"]) textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #dce5dd;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #263b2e;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.panel form:has(select[name="batchId"]) input:focus,
+.panel form:has(select[name="batchId"]) select:focus,
+.panel form:has(select[name="batchId"]) textarea:focus {
+  border-color: #39845a;
+  box-shadow: 0 0 0 3px rgba(57, 132, 90, 0.12);
+}
+
+.panel form:has(select[name="batchId"]) textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.panel form:has(select[name="batchId"]) label:has(textarea) {
+  grid-column: 1 / -1;
+}
+
+.panel form:has(select[name="batchId"]) .form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.panel form:has(select[name="batchId"]) button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #236b43;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.panel form:has(select[name="batchId"]) button:hover {
+  background: #194f32;
+}
+
+.panel form:has(select[name="batchId"]) button:last-child {
+  background: #edf2ee;
+  color: #355442;
+}
+
+.panel form:has(select[name="batchId"]) button:last-child:hover {
+  background: #dce8df;
+}
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+  .panel form:has(select[name="batchId"]) {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .panel form:has(select[name="batchId"]) label:has(textarea) {
+    grid-column: auto;
+  }
+
+  .panel form:has(select[name="batchId"]) .form-actions {
+    flex-wrap: wrap;
   }
 }

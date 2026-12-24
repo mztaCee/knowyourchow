@@ -1,6 +1,7 @@
 import { useAuth } from './AuthContext'
 import WalletConnect from './WalletConnect'
 import Login from './Login'
+import LandingPage from './LandingPage'
 import PublicPassport from './PublicPassport'
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
@@ -36,7 +37,8 @@ type IncidentReport = {
 }
 
 function App() {
-  const { user, role, loading } = useAuth()
+ const { user, role, loading, signOut } = useAuth()
+  const [showLogin, setShowLogin] = useState(false)
   const batchIdFromUrl = new URLSearchParams(window.location.search).get('batch')
  const [batches, setBatches] = useState<Batch[]>([])
  const [walletAddress, setWalletAddress] = useState<string | null>(null)
@@ -153,7 +155,15 @@ if (batchIdFromUrl) {
 }
 
 if (!user) {
-  return <Login />
+  if (showLogin) {
+    return <Login />
+  }
+
+  return (
+    <LandingPage
+      onOperatorLogin={() => setShowLogin(true)}
+    />
+  )
 }
 
 if (!role) {
@@ -179,21 +189,27 @@ if (!role) {
         <nav>
           <p className="nav-heading">MAIN MENU</p>
           <button
-  className="nav-link"
+  className={`nav-link ${showBatchForm ? 'active' : ''}`}
   onClick={() => setShowBatchForm(true)}
 >
   ＋ Register Batch
 </button>
           
           <button
-  className="nav-link"
+ className={`nav-link ${showTrackingForm ? 'active' : ''}`}
   onClick={() => setShowTrackingForm(true)}
 >
   ↗ Supply Chain
 </button>
-          <a className="nav-link" href="#">⌕ Verify Product</a>
           <button
-  className="nav-link"
+  type="button"
+ className={`nav-link ${showVerifyForm ? 'active' : ''}`}
+  onClick={() => setShowVerifyForm(true)}
+>
+  ⌕ Verify Product
+</button>
+          <button
+  className={`nav-link ${showIncidentForm ? 'active' : ''}`}
   type="button"
   onClick={() => setShowIncidentForm(true)}
 >
@@ -214,9 +230,22 @@ if (!role) {
             <p>Welcome to your food traceability dashboard.</p>
           </div>
           <div className="user-profile">
-            <span>Administrator</span>
-            <div className="avatar">A</div>
-          </div>
+  <span>Administrator</span>
+  <div className="avatar">A</div>
+  <button
+    className="logout-button"
+    onClick={async () => {
+      try {
+        await signOut()
+      } catch (error) {
+        console.error('Logout failed:', error)
+        alert('Unable to log out. Please try again.')
+      }
+    }}
+  >
+    Log out
+  </button>
+</div>
         </header>
 
 
