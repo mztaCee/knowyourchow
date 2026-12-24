@@ -4,6 +4,7 @@ import Login from './Login'
 import PublicPassport from './PublicPassport'
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
+import { registerBatchOnChain } from './stellar'
 import { QRCodeSVG } from 'qrcode.react'
 import './App.css'
 
@@ -38,6 +39,8 @@ function App() {
   const { user, role, loading } = useAuth()
   const batchIdFromUrl = new URLSearchParams(window.location.search).get('batch')
  const [batches, setBatches] = useState<Batch[]>([])
+ const [walletAddress, setWalletAddress] = useState<string | null>(null)
+ console.log('Connected wallet:', walletAddress)
  const [incidents, setIncidents] = useState<IncidentReport[]>([])
 
  useEffect(() => {
@@ -254,6 +257,47 @@ if (error) {
   return
 }
 
+if (walletAddress) {
+  try {
+    const blockchainResult = await registerBatchOnChain(
+      {
+        id: newBatch.id,
+        product: newBatch.product,
+        farmer_name: newBatch.farmerName,
+        farm_location: newBatch.farmLocation,
+        quantity: newBatch.quantity,
+        harvest_date: newBatch.harvestDate,
+        destination: newBatch.destination,
+      },
+      walletAddress
+    )
+
+    console.log('Blockchain registration:', blockchainResult)
+    console.log(
+  'Stellar transaction hash:',
+  blockchainResult.result.sendTransactionResponse?.hash
+)
+
+console.log(
+  'Stellar final status:',
+  blockchainResult.result.getTransactionResponse?.status
+)
+
+    alert('Batch saved to Supabase and registered on Stellar Testnet!')
+  } catch (blockchainError) {
+    console.error('Stellar registration failed:', blockchainError)
+
+    alert(
+      `Batch saved to Supabase, but Stellar registration failed: ${
+        blockchainError instanceof Error
+          ? blockchainError.message
+          : 'Unknown error'
+      }`
+    )
+  }
+} else {
+  alert('Batch saved to Supabase. Connect your Varial wallet to register it on Stellar.')
+}
         setBatches((currentBatches) => [...currentBatches, newBatch])
         setShowBatchForm(false)
       }}
@@ -665,7 +709,7 @@ if (error) {
           </div>
         </section>
 
-<WalletConnect />
+<WalletConnect onAddressChange={setWalletAddress} />
 
 <section className="panel batches-panel">
   <h3>Registered Food Batches</h3>

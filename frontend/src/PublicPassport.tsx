@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
+import { readBatchHash, generateBatchHash } from './stellar'
 import './App.css'
 
 type Batch = {
@@ -31,6 +32,11 @@ export default function PublicPassport({
   const [incidents, setIncidents] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+const [verificationStatus, setVerificationStatus] = useState<
+  'checking' | 'verified' | 'failed' | 'not_registered' | 'error'
+>('checking')
+
+const [verificationMessage, setVerificationMessage] = useState('')
 
   useEffect(() => {
     async function loadPassport() {
@@ -81,6 +87,74 @@ if (incidentError) {
     loadPassport()
   }, [batchId])
 
+ useEffect(() => {
+  if (!batch) return
+
+  const currentBatch = batch
+  let cancelled = false
+
+  async function verifyOnStellar() {
+    setVerificationStatus('checking')
+    setVerificationMessage('Checking batch fingerprint on Stellar Testnet...')
+
+    try {
+      const blockchainResult = await readBatchHash(currentBatch.id)
+
+      if (cancelled) return
+
+      if (!blockchainResult.hash) {
+        setVerificationStatus('not_registered')
+        setVerificationMessage(
+          'No blockchain fingerprint is registered for this batch.'
+        )
+        return
+      }
+
+      const currentHash = await generateBatchHash({
+  id: currentBatch.id,
+  product: currentBatch.product,
+  farmer_name: currentBatch.farmer_name,
+  farm_location: currentBatch.farm_location,
+  quantity: Number(currentBatch.quantity),
+  harvest_date: currentBatch.harvest_date,
+  destination: currentBatch.destination,
+})
+
+      if (cancelled) return
+
+      const generatedHash = Array.from(currentHash)
+        .map(byte => byte.toString(16).padStart(2, '0'))
+        .join('')
+
+      if (generatedHash === blockchainResult.hash) {
+        setVerificationStatus('verified')
+        setVerificationMessage(
+          'Batch information matches the fingerprint recorded on Stellar.'
+        )
+      } else {
+        setVerificationStatus('failed')
+        setVerificationMessage(
+          'Batch information does not match the fingerprint recorded on Stellar. Do not rely on this record until it is investigated.'
+        )
+      }
+    } catch (error) {
+      if (cancelled) return
+
+      console.error('Blockchain verification error:', error)
+      setVerificationStatus('error')
+      setVerificationMessage(
+        'Unable to verify this batch on Stellar. Please try again later.'
+      )
+    }
+  }
+
+  verifyOnStellar()
+
+  return () => {
+    cancelled = true
+  }
+}, [batch])
+
   if (loading) {
     return <main className="app-container">Loading product passport...</main>
   }
@@ -100,6 +174,33 @@ if (incidentError) {
       <section className="panel batches-panel">
         <h1>KnowYourChow</h1>
         <p>Public Food Product Passport</p>
+        <section className="panel">
+  <h2>Blockchain Verification</h2>
+
+  {verificationStatus === 'checking' && (
+    <p>⏳ {verificationMessage}</p>
+  )}
+
+  {verificationStatus === 'verified' && (
+    <p>✅ Verified on Stellar Testnet</p>
+  )}
+
+  {verificationStatus === 'failed' && (
+    <p>⚠️ Verification failed</p>
+  )}
+
+  {verificationStatus === 'not_registered' && (
+    <p>ℹ️ Not registered on Stellar</p>
+  )}
+
+  {verificationStatus === 'error' && (
+    <p>⚠️ Unable to verify</p>
+  )}
+
+  {verificationStatus !== 'checking' && (
+    <p>{verificationMessage}</p>
+  )}
+</section>
 
 {incidents.length > 0 && (
   <section className="panel incident-alert">
