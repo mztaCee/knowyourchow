@@ -900,8 +900,8 @@ if (error) {
 </section>
 
         <footer className="page-footer">
-          KnowYourChow (KURC) · Hackathon MVP · Stellar Network integration pending
-        </footer>
+  KnowYourChow (KURC) · Hackathon MVP · Powered by Stellar Testnet
+</footer>
       </main>
     </div>
   )
