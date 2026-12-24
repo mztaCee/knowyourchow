@@ -759,20 +759,33 @@ if (error) {
 </section>
 
 {qrBatch && (
-  <section className="panel batches-panel">
-    <h3>Product QR Code</h3>
-
-    <p>Batch ID: {qrBatch.id}</p>
+  <section className="panel batches-panel qr-panel">
+    <div className="qr-header">
+      <h2>Product Passport QR Code</h2>
+      <p>
+        Scan to discover this product's origin, supply-chain
+        journey and blockchain verification status.
+      </p>
+    </div>
 
     <div className="qr-display">
       <QRCodeSVG
         value={`${window.location.origin}/?batch=${encodeURIComponent(qrBatch.id)}`}
         size={220}
         level="H"
+        includeMargin={true}
       />
     </div>
 
-    <p>Scan this code to identify the food batch.</p>
+    <div className="qr-batch-details">
+      <p><strong>Product:</strong> {qrBatch.product}</p>
+      <p><strong>Batch ID:</strong> {qrBatch.id}</p>
+    </div>
+
+    <p className="qr-instruction">
+      Open your phone camera and scan this QR code to view
+      the public product passport.
+    </p>
 
     <button
       type="button"
@@ -782,7 +795,6 @@ if (error) {
     </button>
   </section>
 )}
-
 
 <section className="panel batches-panel">
   <h3>Supply Chain History</h3>

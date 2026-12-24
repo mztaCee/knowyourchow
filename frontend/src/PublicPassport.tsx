@@ -244,24 +244,41 @@ if (incidentError) {
         <p><strong>Harvest date:</strong> {batch.harvest_date}</p>
         <p><strong>Destination:</strong> {batch.destination}</p>
 
-        <h2>Supply-chain journey</h2>
+       <h2>Supply-chain journey</h2>
 
-        {events.length === 0 ? (
-          <p>No supply-chain events recorded yet.</p>
-        ) : (
-          events.map((event) => (
-            <article key={event.id}>
-              <h3>{event.action}</h3>
-              <p><strong>Actor:</strong> {event.actor}</p>
-              <p><strong>Location:</strong> {event.location}</p>
-              <p>
-                <strong>Date:</strong>{' '}
-                {new Date(event.occurred_at).toLocaleString()}
-              </p>
-            </article>
-          ))
-        )}
+{events.length === 0 ? (
+  <p className="timeline-empty">
+    No supply-chain events recorded yet.
+  </p>
+) : (
+  <div className="supply-timeline">
+    {events.map((event, index) => (
+      <article className="timeline-event" key={event.id}>
+        <div className="timeline-marker">
+          {index + 1}
+        </div>
+
+        <div className="timeline-content">
+          <h3>{event.action}</h3>
+
+          <p>
+            <strong>Location:</strong> {event.location}
+          </p>
+
+          <p>
+            <strong>Responsible:</strong> {event.actor}
+          </p>
+
+          <p className="timeline-date">
+            <strong>Date:</strong>{' '}
+            {new Date(event.occurred_at).toLocaleString()}
+          </p>
+        </div>
+      </article>
+    ))}
+  </div>
+)}
       </section>
     </main>
-  )
+     )
 }

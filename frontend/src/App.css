@@ -454,3 +454,149 @@
 .batches-panel tbody tr:last-child td {
   border-bottom: none;
 }
+/* Public product passport supply-chain timeline */
+
+.supply-timeline {
+  position: relative;
+  margin: 24px 0;
+  padding-left: 12px;
+}
+
+.timeline-event {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  padding-bottom: 28px;
+}
+
+.timeline-event:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 38px;
+  bottom: 0;
+  width: 2px;
+  background: #c8dfd1;
+}
+
+.timeline-marker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #195c3d;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.timeline-content {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #dce8df;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.timeline-content h3 {
+  margin: 0 0 12px;
+  color: #195c3d;
+  font-size: 16px;
+}
+
+.timeline-content p {
+  margin: 7px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.timeline-date {
+  color: #66736b;
+}
+
+.timeline-empty {
+  padding: 16px;
+  border: 1px dashed #c8dfd1;
+  border-radius: 8px;
+  color: #66736b;
+}
+
+@media (max-width: 480px) {
+  .timeline-event {
+    gap: 10px;
+  }
+
+  .timeline-content {
+    padding: 12px;
+  }
+}
+/* Product passport QR code */
+
+.qr-panel {
+  text-align: center;
+  padding: 28px 20px;
+}
+
+.qr-header h2 {
+  color: #195c3d;
+  margin-bottom: 10px;
+}
+
+.qr-header p {
+  color: #66736b;
+  line-height: 1.6;
+  max-width: 520px;
+  margin: 0 auto 20px;
+}
+
+.qr-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px auto;
+  padding: 20px;
+  width: fit-content;
+  background: #ffffff;
+  border: 1px solid #dce8df;
+  border-radius: 12px;
+}
+
+.qr-batch-details {
+  margin: 16px auto;
+  padding: 12px;
+  max-width: 420px;
+  background: #f1f7f3;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+.qr-batch-details p {
+  margin: 7px 0;
+  font-size: 14px;
+}
+
+.qr-instruction {
+  color: #66736b;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 16px auto;
+  max-width: 420px;
+}
+
+@media (max-width: 480px) {
+  .qr-panel {
+    padding: 20px 12px;
+  }
+
+  .qr-display {
+    max-width: 100%;
+    padding: 12px;
+  }
+}
