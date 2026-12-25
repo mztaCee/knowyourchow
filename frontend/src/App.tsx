@@ -178,17 +178,17 @@ if (!role) {
 }
 
   return (
-    <div className="app-container">
-      <aside className="sidebar">
-        <div className="brand">
-          <span className="brand-icon">🥬</span>
-          <div>
-            <h2>KnowYourChow</h2>
-            <small>Food Traceability</small>
-          </div>
-        </div>
+  <div className="app-container">
+    <aside className="sidebar">
+      <div className="brand">
+        <img
+          src="/assets/kurch-logo.png"
+          alt="KURCH"
+          className="sidebar-logo"
+        />
+      </div>
 
-        <nav>
+      <nav>
           <p className="nav-heading">MAIN MENU</p>
           <button
   className={`nav-link ${showBatchForm ? 'active' : ''}`}
@@ -220,7 +220,7 @@ if (!role) {
         </nav>
 
         <div className="sidebar-footer">
-          <small>KNOWYOURCHOW MVP</small>
+          <small>KURCH MVP</small>
           <p>Know what you eat. Know where it comes from.</p>
         </div>
       </aside>
@@ -1038,7 +1038,7 @@ window.setTimeout(() => {
 </section>
 
         <footer className="page-footer">
-  KnowYourChow (KURC) · Hackathon MVP · Powered by Stellar Testnet
+  KnowYourChow (KURCH) · Hackathon MVP · Powered by Stellar Testnet
 </footer>
       </main>
     </div>

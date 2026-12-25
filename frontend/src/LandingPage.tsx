@@ -22,9 +22,12 @@ export default function LandingPage({
     <main className="landing-page">
       <header className="landing-header">
         <a className="landing-brand" href="/">
-          <span className="brand-mark">🌱</span>
-          <span>KnowYourChow</span>
-        </a>
+  <img
+    src="/assets/kurch-logo.png"
+    alt="KURCH"
+    className="landing-logo"
+  />
+</a>
 
         <nav className="landing-nav">
           <a href="#home">Home</a>
@@ -138,7 +141,7 @@ export default function LandingPage({
       </section>
 
       <footer className="landing-footer">
-        KnowYourChow (KURC) · Powered by Stellar Testnet
+        KnowYourChow (KURCH) · Powered by Stellar Testnet
       </footer>
     </main>
   )

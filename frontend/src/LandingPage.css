@@ -325,3 +325,15 @@
     grid-template-columns: 1fr;
   }
 }
+.landing-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.landing-logo {
+  display: block;
+  width: 170px;
+  height: auto;
+  object-fit: contain;
+}

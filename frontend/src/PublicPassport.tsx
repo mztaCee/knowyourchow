@@ -156,13 +156,21 @@ if (incidentError) {
 }, [batch])
 
   if (loading) {
-    return <main className="app-container">Loading product passport...</main>
+    return (
+  <main className="app-container public-passport-page">
+    Loading product passport...
+  </main>
+)
   }
 
   if (error || !batch) {
     return (
-      <main className="app-container">
-        <h1>KnowYourChow</h1>
+  <main className="app-container public-passport-page">
+        <img
+  src="/assets/kurch-logo.png"
+  alt="KURCH"
+  className="passport-logo"
+/>
         <h2>Product not found</h2>
         <p>{error || 'This product batch could not be found.'}</p>
       </main>
@@ -170,9 +178,13 @@ if (incidentError) {
   }
 
   return (
-    <main className="app-container">
-      <section className="panel batches-panel">
-        <h1>KnowYourChow</h1>
+  <main className="app-container public-passport-page">
+    <section className="panel batches-panel">
+        <img
+  src="/assets/kurch-logo.png"
+  alt="KURCH"
+  className="passport-logo"
+/>
         <p>Public Food Product Passport</p>
         <section className="panel">
   <h2>Blockchain Verification</h2>

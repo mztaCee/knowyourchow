@@ -1563,3 +1563,31 @@
   border-color: #c8dfce;
   color: #25804b;
 }
+.sidebar-logo {
+  display: block;
+  width: 150px;
+  height: auto;
+  max-height: 55px;
+  object-fit: contain;
+}
+.passport-logo {
+  display: block;
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+/* Center only the public food passport */
+.public-passport-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 40px 20px;
+}
+
+.public-passport-page .batches-panel {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
