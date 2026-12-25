@@ -748,3 +748,818 @@
     flex-wrap: wrap;
   }
 }
+
+/* =================================
+   DASHBOARD OVERVIEW — UI POLISH
+================================= */
+
+/* Welcome banner */
+.welcome-banner {
+  padding: 34px 30px;
+  min-height: 125px;
+  box-sizing: border-box;
+  background: linear-gradient(120deg, #174b32, #286b46);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 5px 18px rgba(24, 76, 48, 0.10);
+}
+
+.welcome-banner h2 {
+  font-size: 25px;
+  line-height: 1.35;
+  letter-spacing: -0.4px;
+}
+
+.welcome-banner p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.welcome-banner .eyebrow {
+  color: #b9dfc5;
+  font-size: 11px;
+}
+
+.banner-icon {
+  font-size: 60px;
+}
+
+/* Statistics cards */
+.stats-grid {
+  gap: 20px;
+}
+
+.stat-card {
+  padding: 24px;
+  min-height: 125px;
+  box-sizing: border-box;
+  border: 1px solid #e3ebe4;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(25, 60, 38, 0.035);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(25, 60, 38, 0.08);
+}
+
+.stat-card span {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.stat-card h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 15px 0 7px;
+}
+
+.stat-card small {
+  font-size: 12px;
+}
+
+/* Dashboard activity and quick action panels */
+.content-grid {
+  gap: 22px;
+  align-items: stretch;
+}
+
+.content-grid .panel {
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(25, 60, 38, 0.035);
+}
+
+.content-grid .panel h3 {
+  font-size: 17px;
+  margin-bottom: 20px;
+  letter-spacing: -0.2px;
+}
+
+/* Recent activity */
+.activity-item {
+  padding: 17px 0;
+  gap: 14px;
+  border-top: 1px solid #edf2ed;
+}
+
+.activity-icon {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #edf5ef;
+  color: #286345;
+}
+
+.activity-item strong {
+  color: #294334;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.activity-item p {
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.activity-item > small {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* Quick actions */
+.quick-actions button {
+  padding: 14px 15px;
+  margin-bottom: 11px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s ease,
+              border-color 0.2s ease,
+              transform 0.2s ease;
+}
+
+.quick-actions button:hover {
+  background: #e3f0e5;
+  border-color: #c4ddc9;
+  transform: translateX(3px);
+}
+
+.quick-actions button:focus-visible {
+  outline: 2px solid #39845a;
+  outline-offset: 3px;
+}
+
+/* Dashboard overview responsive layout */
+@media (max-width: 900px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .welcome-banner {
+    padding: 23px 20px;
+  }
+
+  .welcome-banner h2 {
+    font-size: 20px;
+  }
+
+  .banner-icon {
+    font-size: 38px;
+  }
+
+  .stat-card {
+    min-height: 110px;
+  }
+
+  .content-grid .panel {
+    padding: 18px;
+  }
+
+  .activity-item {
+    flex-wrap: wrap;
+  }
+}
+
+/* =================================
+   REGISTERED FOOD BATCHES — POLISH
+================================= */
+
+.batches-panel {
+  margin-top: 26px;
+  padding: 26px;
+  border-radius: 13px;
+  box-shadow: 0 4px 15px rgba(25, 60, 38, 0.04);
+}
+
+.batches-panel h3 {
+  color: #194b30;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.batches-panel .table-container {
+  border: 1px solid #e4ebe5;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.batches-panel table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.batches-panel thead th {
+  background: #194b30;
+  color: #ffffff;
+  padding: 16px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  border-bottom: none;
+}
+
+.batches-panel tbody td {
+  padding: 17px 14px;
+  color: #43564a;
+  font-size: 13px;
+  border-bottom: 1px solid #edf1ed;
+  vertical-align: middle;
+}
+
+.batches-panel tbody tr:nth-child(even) {
+  background: #f8faf8;
+}
+
+.batches-panel tbody tr:hover {
+  background: #edf5ef;
+}
+
+.batches-panel tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Batch ID */
+.batches-panel tbody td:first-child {
+  color: #21623e;
+  font-weight: 700;
+}
+
+/* Generate QR button */
+.batches-panel tbody button {
+  padding: 9px 13px;
+  border: 1px solid #c8dfce;
+  border-radius: 7px;
+  background: #edf6ef;
+  color: #21613b;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.batches-panel tbody button:hover {
+  background: #21613b;
+  border-color: #21613b;
+  color: #ffffff;
+}
+
+.batches-panel tbody button:focus-visible {
+  outline: 2px solid #39845a;
+  outline-offset: 3px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .batches-panel {
+    padding: 17px;
+  }
+
+  .batches-panel h3 {
+    font-size: 16px;
+  }
+
+  .batches-panel tbody td {
+    padding: 14px 12px;
+  }
+}
+/* =================================
+   SUPPLY CHAIN HISTORY — POLISH
+================================= */
+
+.supply-history-panel {
+  margin-top: 26px;
+  padding: 26px;
+  border-radius: 13px;
+  box-shadow: 0 4px 15px rgba(25, 60, 38, 0.04);
+}
+
+.supply-history-panel h3 {
+  color: #194b30;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.supply-history-panel .table-container {
+  border: 1px solid #e4ebe5;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.supply-history-panel table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.supply-history-panel thead th {
+  background: #194b30;
+  color: #ffffff;
+  padding: 16px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  border-bottom: none;
+  text-align: left;
+}
+
+.supply-history-panel tbody td {
+  padding: 17px 14px;
+  color: #43564a;
+  font-size: 13px;
+  border-bottom: 1px solid #edf1ed;
+  vertical-align: middle;
+}
+
+.supply-history-panel tbody tr:nth-child(even) {
+  background: #f8faf8;
+}
+
+.supply-history-panel tbody tr:hover {
+  background: #edf5ef;
+}
+
+.supply-history-panel tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.supply-history-panel tbody td:first-child {
+  color: #21623e;
+  font-weight: 700;
+}
+
+.supply-history-panel tbody td:nth-child(2) {
+  color: #21613b;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .supply-history-panel {
+    padding: 17px;
+  }
+
+  .supply-history-panel h3 {
+    font-size: 16px;
+  }
+
+  .supply-history-panel tbody td {
+    padding: 14px 12px;
+  }
+}
+/* =================================
+   FOOD SAFETY INCIDENT REPORTS
+================================= */
+
+.incident-reports-panel {
+  margin-top: 26px;
+  padding: 26px;
+  border-radius: 13px;
+  box-shadow: 0 4px 15px rgba(25, 60, 38, 0.04);
+}
+
+.incident-reports-panel h3 {
+  color: #194b30;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+.incident-reports-panel .table-container {
+  border: 1px solid #e4ebe5;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.incident-reports-panel table {
+  width: 100%;
+  min-width: 1050px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 13px;
+}
+
+.incident-reports-panel thead th {
+  background: #194b30;
+  color: #ffffff;
+  padding: 16px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  border-bottom: none;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.incident-reports-panel tbody td {
+  padding: 16px 14px;
+  color: #43564a;
+  font-size: 13px;
+  border-bottom: 1px solid #edf1ed;
+  vertical-align: middle;
+}
+
+.incident-reports-panel tbody tr:nth-child(even) {
+  background: #f8faf8;
+}
+
+.incident-reports-panel tbody tr:hover {
+  background: #edf5ef;
+}
+
+.incident-reports-panel tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.incident-reports-panel tbody td:first-child,
+.incident-reports-panel tbody td:nth-child(2) {
+  color: #21623e;
+  font-weight: 600;
+}
+
+/* Incident description */
+.incident-reports-panel tbody td:nth-child(5) {
+  min-width: 220px;
+  max-width: 320px;
+  line-height: 1.6;
+  white-space: normal;
+}
+
+/* Status dropdown */
+.incident-reports-panel tbody select {
+  min-width: 165px;
+  padding: 9px 30px 9px 11px;
+  border: 1px solid #d5e3d8;
+  border-radius: 7px;
+  background-color: #ffffff;
+  color: #245b38;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.incident-reports-panel tbody select:focus {
+  border-color: #39845a;
+  box-shadow: 0 0 0 3px rgba(57, 132, 90, 0.12);
+}
+
+.incident-reports-panel tbody select:hover {
+  border-color: #91b99b;
+}
+
+@media (max-width: 600px) {
+  .incident-reports-panel {
+    padding: 17px;
+  }
+
+  .incident-reports-panel h3 {
+    font-size: 16px;
+  }
+
+  .incident-reports-panel tbody td {
+    padding: 14px 12px;
+  }
+}
+/* =================================
+   STELLAR WALLET PANEL
+================================= */
+
+.wallet-panel {
+  margin-top: 26px;
+  padding: 26px;
+  border-radius: 13px;
+  box-shadow: 0 4px 15px rgba(25, 60, 38, 0.04);
+}
+
+.wallet-panel h3 {
+  color: #194b30;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.wallet-panel h4 {
+  color: #194b30;
+  font-size: 15px;
+  margin: 25px 0 14px;
+}
+
+.wallet-panel p {
+  color: #526358;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.wallet-panel p:nth-of-type(2) {
+  background: #f3f8f4;
+  border: 1px solid #dce9df;
+  border-radius: 8px;
+  padding: 12px;
+  overflow-wrap: anywhere;
+  font-family: monospace;
+}
+
+.wallet-panel input {
+  width: 100%;
+  max-width: 480px;
+  padding: 12px 14px;
+  border: 1px solid #d5e3d8;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  margin-bottom: 14px;
+}
+
+.wallet-panel input:focus {
+  border-color: #39845a;
+  box-shadow: 0 0 0 3px rgba(57, 132, 90, 0.12);
+}
+
+.wallet-panel button {
+  padding: 11px 18px;
+  border: 1px solid #21613b;
+  border-radius: 8px;
+  background: #21613b;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-right: 10px;
+}
+
+.wallet-panel button:hover:not(:disabled) {
+  background: #194b30;
+}
+
+.wallet-panel button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wallet-panel button:focus-visible {
+  outline: 2px solid #39845a;
+  outline-offset: 3px;
+}
+
+.wallet-panel p:last-child {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .wallet-panel {
+    padding: 17px;
+  }
+
+  .wallet-panel h3 {
+    font-size: 16px;
+  }
+
+  .wallet-panel button {
+    margin-bottom: 10px;
+  }
+}
+/* =================================
+   ADMIN PROFILE DROPDOWN
+================================= */
+
+.user-profile {
+  position: relative;
+}
+
+.profile-trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  background: transparent;
+  color: #244b35;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.profile-trigger:hover {
+  opacity: 0.8;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  z-index: 100;
+  width: 270px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e3ebe5;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(20, 55, 35, 0.12);
+}
+
+.profile-dropdown-header {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #edf1ed;
+}
+
+.profile-dropdown-header strong {
+  color: #194b30;
+  font-size: 14px;
+}
+
+.profile-dropdown-header span {
+  color: #718078;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.profile-detail {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #edf1ed;
+  font-size: 12px;
+}
+
+.profile-detail span {
+  color: #718078;
+}
+
+.profile-detail strong {
+  color: #345642;
+}
+
+.profile-detail .account-active {
+  color: #25804b;
+}
+
+.profile-dropdown .logout-button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 11px;
+  border: 1px solid #f0d5d5;
+  border-radius: 8px;
+  background: #fff5f5;
+  color: #b43b3b;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.profile-dropdown .logout-button:hover {
+  background: #b43b3b;
+  color: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .profile-dropdown {
+    width: 250px;
+  }
+}
+/* =================================
+   FOOD SAFETY OVERVIEW
+================================= */
+
+.food-safety-overview {
+  padding: 24px;
+  border-radius: 13px;
+}
+
+.food-safety-overview .panel-heading {
+  margin-bottom: 22px;
+}
+
+.safety-stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 0;
+  border-bottom: 1px solid #edf1ed;
+}
+
+.safety-stat-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.investigation-icon {
+  background: #fff5df;
+  color: #b7791f;
+}
+
+.recall-icon {
+  background: #fff0f0;
+  color: #c24141;
+}
+
+.resolved-icon {
+  background: #eaf6ed;
+  color: #25804b;
+}
+
+.safety-stat > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.safety-stat strong {
+  color: #194b30;
+  font-size: 20px;
+}
+
+.safety-stat span {
+  color: #718078;
+  font-size: 12px;
+}
+
+.safety-total {
+  margin-top: 18px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f3f8f4;
+  color: #526358;
+  font-size: 12px;
+}
+
+.safety-total strong {
+  color: #194b30;
+}
+/* COPY BATCH ID */
+
+.copy-id-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* Copy button - ChatGPT-style icon */
+.batches-panel .copy-id-cell .copy-id-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  min-width: 27px;
+  padding: 6px;
+  margin: 0;
+  border: 1px solid #dce9df;
+  border-radius: 6px;
+  background: #f3f8f4;
+  color: #718078;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.batches-panel .copy-id-cell .copy-id-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.batches-panel .copy-id-cell .copy-id-button:hover {
+  background: #e6f1e8;
+  border-color: #c8dfce;
+  color: #21613b;
+}
+.batches-panel .copy-id-cell .copy-id-button.copied {
+  background: #e6f4e9;
+  border-color: #c8dfce;
+  color: #25804b;
+}

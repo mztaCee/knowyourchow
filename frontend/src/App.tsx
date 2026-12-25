@@ -44,6 +44,8 @@ function App() {
  const [walletAddress, setWalletAddress] = useState<string | null>(null)
  console.log('Connected wallet:', walletAddress)
  const [incidents, setIncidents] = useState<IncidentReport[]>([])
+ const [showProfileMenu, setShowProfileMenu] = useState(false)
+ const [copiedId, setCopiedId] = useState<string | null>(null)
 
  useEffect(() => {
   async function loadBatches() {
@@ -229,23 +231,52 @@ if (!role) {
             <h1>Overview</h1>
             <p>Welcome to your food traceability dashboard.</p>
           </div>
-          <div className="user-profile">
-  <span>Administrator</span>
-  <div className="avatar">A</div>
+         <div className="user-profile">
   <button
-  className="logout-button"
-  onClick={async () => {
-    try {
-      await signOut()
-      setShowLogin(false)
-    } catch (error) {
-      console.error('Logout failed:', error)
-      alert('Unable to log out. Please try again.')
-    }
-  }}
->
-  Log out
-</button>
+    type="button"
+    className="profile-trigger"
+    onClick={() => setShowProfileMenu((current) => !current)}
+    aria-expanded={showProfileMenu}
+  >
+    <span>Administrator</span>
+    <div className="avatar">A</div>
+  </button>
+
+  {showProfileMenu && (
+    <div className="profile-dropdown">
+      <div className="profile-dropdown-header">
+        <strong>Administrator</strong>
+        <span>{user?.email || 'Email unavailable'}</span>
+      </div>
+
+      <div className="profile-detail">
+        <span>Role</span>
+        <strong>{role || 'Administrator'}</strong>
+      </div>
+
+      <div className="profile-detail">
+        <span>Account status</span>
+        <strong className="account-active">Active</strong>
+      </div>
+
+      <button
+        type="button"
+        className="logout-button"
+        onClick={async () => {
+          try {
+            await signOut()
+            setShowLogin(false)
+            setShowProfileMenu(false)
+          } catch (error) {
+            console.error('Logout failed:', error)
+            alert('Unable to log out. Please try again.')
+          }
+        }}
+      >
+        Log out
+      </button>
+    </div>
+  )}
 </div>
         </header>
 
@@ -692,51 +723,90 @@ if (error) {
 
         <section className="content-grid">
           
-<div className="panel">
-  <div className="panel-heading">
-    <h3>Recent Supply Chain Activity</h3>
-    <span>Live updates</span>
+<>
+  {/* RECENT SUPPLY CHAIN ACTIVITY */}
+  <div className="panel">
+    <div className="panel-heading">
+      <h3>Recent Supply Chain Activity</h3>
+      <span>Live updates</span>
+    </div>
+
+    {events.length === 0 ? (
+      <p>No supply-chain activity recorded yet.</p>
+    ) : (
+      events
+        .slice()
+        .reverse()
+        .slice(0, 3)
+        .map((item) => (
+          <div className="activity-item" key={item.id}>
+            <div className="activity-icon">📦</div>
+
+            <div>
+              <strong>{item.action}</strong>
+              <p>{item.actor} · {item.location}</p>
+            </div>
+
+            <small>
+              {new Date(item.timestamp).toLocaleTimeString([], {
+                hour: '2-digit',
+                minute: '2-digit',
+              })}
+            </small>
+          </div>
+        ))
+    )}
   </div>
 
-  {events.length === 0 ? (
-    <p>No supply-chain activity recorded yet.</p>
-  ) : (
-    events
-      .slice()
-      .reverse()
-      .slice(0, 3)
-      .map((item) => (
-        <div className="activity-item" key={item.id}>
-          <div className="activity-icon">📦</div>
+  {/* FOOD SAFETY OVERVIEW */}
+  <div className="panel food-safety-overview">
+    <div className="panel-heading">
+      <h3>Food Safety Overview</h3>
+      <span>Incident monitoring</span>
+    </div>
 
-          <div>
-            <strong>{item.action}</strong>
-            <p>{item.actor} · {item.location}</p>
-          </div>
+    <div className="safety-stat">
+      <div className="safety-stat-icon investigation-icon">!</div>
+      <div>
+        <strong>
+          {incidents.filter(
+            (item) => item.status === 'Under Investigation'
+          ).length}
+        </strong>
+        <span>Under Investigation</span>
+      </div>
+    </div>
 
-          <small>
-            {new Date(item.timestamp).toLocaleTimeString([], {
-              hour: '2-digit',
-              minute: '2-digit',
-            })}
-          </small>
-        </div>
-      ))
-  )}
-</div>
+    <div className="safety-stat">
+      <div className="safety-stat-icon recall-icon">!</div>
+      <div>
+        <strong>
+          {incidents.filter(
+            (item) => item.status === 'Recall Issued'
+          ).length}
+        </strong>
+        <span>Recalls Issued</span>
+      </div>
+    </div>
 
+    <div className="safety-stat">
+      <div className="safety-stat-icon resolved-icon">✓</div>
+      <div>
+        <strong>
+          {incidents.filter(
+            (item) => item.status === 'Resolved'
+          ).length}
+        </strong>
+        <span>Resolved</span>
+      </div>
+    </div>
 
-          <div className="panel quick-actions">
-            <h3>Quick Actions</h3>
-            <button type="button">＋ Register a new batch</button>
-            <button
-  type="button"
-  onClick={() => setShowVerifyForm(true)}
->
-  ⌕ Verify a product
-</button>
-            <button type="button">⚑ Report a food safety issue</button>
-          </div>
+    <div className="safety-total">
+      Total reported incidents: <strong>{incidents.length}</strong>
+    </div>
+  </div>
+</>
+
         </section>
 
 <WalletConnect onAddressChange={setWalletAddress} />
@@ -765,12 +835,50 @@ if (error) {
          
 {batches.map((batch) => (
   <tr key={batch.id}>
-    <td>{batch.id}</td>
+    <td>
+      <div className="copy-id-cell">
+        <span>{batch.id}</span>
+
+        <button
+  type="button"
+  className={`copy-id-button ${copiedId === batch.id ? 'copied' : ''}`}
+  title={copiedId === batch.id ? 'Copied!' : 'Copy batch ID'}
+  aria-label={`Copy batch ID ${batch.id}`}
+  onClick={async () => {
+    try {
+     await navigator.clipboard.writeText(batch.id)
+setCopiedId(batch.id)
+
+window.setTimeout(() => {
+  setCopiedId((current) =>
+    current === batch.id ? null : current
+  )
+}, 1500)
+    } catch {
+      alert('Could not copy batch ID. Please copy it manually.')
+    }
+  }}
+>
+  {copiedId === batch.id ? (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="m5 12 4 4L19 6" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="8" y="8" width="13" height="13" rx="2" />
+      <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+    </svg>
+  )}
+</button>
+      </div>
+    </td>
+
     <td>{batch.product}</td>
     <td>{batch.farmerName}</td>
     <td>{batch.farmLocation}</td>
     <td>{batch.quantity} kg</td>
     <td>{batch.destination}</td>
+
     <td>
       <button
         type="button"
@@ -826,7 +934,7 @@ if (error) {
   </section>
 )}
 
-<section className="panel batches-panel">
+<section className="panel supply-history-panel">
   <h3>Supply Chain History</h3>
 
   {events.length === 0 ? (
@@ -860,7 +968,7 @@ if (error) {
   )}
 </section>
 
-<section className="panel batches-panel">
+<section className="panel incident-reports-panel">
   <h3>Food Safety Incident Reports</h3>
 
   {incidents.length === 0 ? (

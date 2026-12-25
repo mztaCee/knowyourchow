@@ -145,7 +145,7 @@ function WalletConnect({ onAddressChange }: WalletConnectProps) {
 }
 
   return (
-    <section className="panel">
+    <section className="panel wallet-panel">
       <h3>Stellar Wallet</h3>
 
       {address ? (
