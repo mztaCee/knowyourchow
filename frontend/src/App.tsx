@@ -34,6 +34,9 @@ type IncidentReport = {
   location: string
   status: string
   createdAt: string
+  isPublic: boolean
+  approvedAt: string | null
+  approvedBy: string | null
 }
 
 function App() {
@@ -88,14 +91,17 @@ useEffect(() => {
     }
 
     const loadedIncidents: IncidentReport[] = (data ?? []).map((incident) => ({
-      id: incident.id,
-      batchId: incident.batch_id,
-      incidentType: incident.incident_type,
-      description: incident.description,
-      location: incident.location,
-      status: incident.status,
-      createdAt: incident.created_at,
-    }))
+  id: incident.id,
+  batchId: incident.batch_id,
+  incidentType: incident.incident_type,
+  description: incident.description,
+  location: incident.location,
+  status: incident.status,
+  createdAt: incident.created_at,
+  isPublic: incident.is_public,
+  approvedAt: incident.approved_at,
+  approvedBy: incident.approved_by,
+}))
 
     setIncidents(loadedIncidents)
   }
@@ -118,6 +124,17 @@ useEffect(() => {
 
   return []
 })
+const activeShipments = batches.filter((batch) => {
+  const batchEvents = events
+    .filter((event) => event.batchId === batch.id)
+    .sort(
+      (a, b) =>
+        new Date(b.timestamp).getTime() -
+        new Date(a.timestamp).getTime()
+    )
+
+  return batchEvents[0]?.action === 'In transit'
+}).length
 
 useEffect(() => {
   localStorage.setItem('knowyourchow_events', JSON.stringify(events))
@@ -220,7 +237,7 @@ if (!role) {
         </nav>
 
         <div className="sidebar-footer">
-          <small>KURCH MVP</small>
+          <small>KNOWYOURCHOW MVP</small>
           <p>Know what you eat. Know where it comes from.</p>
         </div>
       </aside>
@@ -509,8 +526,19 @@ if (error) {
           description: String(formData.get('description')),
           location: String(formData.get('location')),
           status: 'Under Investigation',
-          createdAt: new Date().toISOString(),
+          createdAt: new Date().toISOString(), isPublic: false,
+approvedAt: null,
+approvedBy: null,
         }
+        console.log('Shipment calculation debug:', {
+  batches: batches.map((batch) => batch.id),
+  events: events.map((event) => ({
+    batchId: event.batchId,
+    action: event.action,
+    timestamp: event.timestamp,
+  })),
+  activeShipments,
+})
 
         const { error } = await supabase
           .from('incident_reports')
@@ -703,10 +731,10 @@ if (error) {
           </div>
 
           <div className="stat-card">
-            <span>Active Shipments</span>
-            <h2>0</h2>
-            <small>Currently in transit</small>
-          </div>
+  <span>Active Shipments</span>
+  <h2>{activeShipments}</h2>
+  <small>Currently in transit</small>
+</div>
 
           <div className="stat-card">
             <span>Verified Products</span>
@@ -715,10 +743,10 @@ if (error) {
           </div>
 
           <div className="stat-card">
-            <span>Incident Reports</span>
-            <h2>0</h2>
-            <small>Reported safety concerns</small>
-          </div>
+  <span>Incident Reports</span>
+  <h2>{incidents.length}</h2>
+  <small>Reported safety concerns</small>
+</div>
         </section>
 
         <section className="content-grid">
@@ -983,8 +1011,9 @@ window.setTimeout(() => {
             <th>Incident Type</th>
             <th>Location</th>
             <th>Description</th>
-            <th>Status</th>
-            <th>Date Reported</th>
+           <th>Status</th>
+<th>Public Approval</th>
+<th>Date Reported</th>
           </tr>
         </thead>
 
@@ -1026,6 +1055,95 @@ window.setTimeout(() => {
     <option value="Resolved">Resolved</option>
   </select>
 </td>
+<td>
+  <div className="approval-actions">
+    {incident.isPublic ? (
+      <>
+        <span className="approval-approved">Approved</span>
+
+        <button
+          type="button"
+          onClick={async () => {
+            const { error } = await supabase
+              .from('incident_reports')
+              .update({
+                is_public: false,
+                approved_at: null,
+                approved_by: null,
+              })
+              .eq('id', incident.id)
+
+            if (error) {
+              alert(`Could not revoke approval: ${error.message}`)
+              return
+            }
+
+            setIncidents((current) =>
+              current.map((item) =>
+                item.id === incident.id
+                  ? {
+                      ...item,
+                      isPublic: false,
+                      approvedAt: null,
+                      approvedBy: null,
+                    }
+                  : item
+              )
+            )
+          }}
+        >
+          Revoke
+        </button>
+      </>
+    ) : (
+      <>
+        <span className="approval-pending">Pending Approval</span>
+
+        <button
+          type="button"
+          onClick={async () => {
+            const { data: userData, error: userError } =
+              await supabase.auth.getUser()
+
+            if (userError || !userData.user) {
+              alert('Could not identify the authenticated administrator.')
+              return
+            }
+
+            const { error } = await supabase
+              .from('incident_reports')
+              .update({
+                is_public: true,
+                approved_at: new Date().toISOString(),
+                approved_by: userData.user.id,
+              })
+              .eq('id', incident.id)
+
+            if (error) {
+              alert(`Could not approve incident: ${error.message}`)
+              return
+            }
+
+            setIncidents((current) =>
+              current.map((item) =>
+                item.id === incident.id
+                  ? {
+                      ...item,
+                      isPublic: true,
+                      approvedAt: new Date().toISOString(),
+                      approvedBy: userData.user.id,
+                    }
+                  : item
+              )
+            )
+          }}
+        >
+          Approve for Public
+        </button>
+      </>
+    )}
+  </div>
+</td>
               <td>
                 {new Date(incident.createdAt).toLocaleString()}
               </td>
@@ -1038,7 +1156,7 @@ window.setTimeout(() => {
 </section>
 
         <footer className="page-footer">
-  KnowYourChow (KURCH) · Hackathon MVP · Powered by Stellar Testnet
+  KnowYourChow (KURC) · Hackathon MVP · Powered by Stellar Testnet
 </footer>
       </main>
     </div>

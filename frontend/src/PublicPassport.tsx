@@ -70,7 +70,7 @@ const [verificationMessage, setVerificationMessage] = useState('')
       }
 
       const { data: incidentData, error: incidentError } = await supabase
-  .from('incident_reports')
+  .from('public_incident_reports')
   .select('*')
   .eq('batch_id', batchId)
   .order('created_at', { ascending: false })
