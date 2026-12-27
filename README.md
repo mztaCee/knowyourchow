@@ -68,6 +68,29 @@ https://knowyourchow.vercel.app/?batch=KURC-1798124085458
 | QR codes | qrcode.react |
 | Hosting | Vercel |
 
+## Stellar Testnet Deployment & Transaction Proof
+
+KURCH integrates with the Stellar Soroban smart contract on Stellar Testnet.
+
+**Deployed Contract ID**
+
+`CD225CQBYR3E77ZFNR5PHZXFWSUBSJLQSQUQCAIEUKYCEJC3W3MGAB3L`
+
+[View deployed contract on Stellar Expert](https://stellar.expert/explorer/testnet/contract/CD225CQBYR3E77ZFNR5PHZXFWSUBSJLQSQUQCAIEUKYCEJC3W3MGAB3L)
+
+**Verified Transaction**
+
+Transaction Hash:
+
+`72a1e2e80547d020a8d53caf4c5dd7e80e0431effe15e2bbcd2fea278c05bac0`
+
+[View successful transaction on Stellar Expert](https://stellar.expert/explorer/testnet/tx/72a1e2e80547d020a8d53caf4c5dd7e80e0431effe15e2bbcd2fea278c05bac0)
+
+The transaction successfully executed the `register_batch` contract method. The Soroban RPC returned `SUCCESS`, with a contract return value of `true`.
+
+**On-chain data:** KURCH records the batch ID and SHA-256 fingerprint on Stellar. Operational supply-chain information remains in Supabase.
+
+
 ## Architecture
 
 KURCH uses a hybrid architecture:
