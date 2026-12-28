@@ -151,10 +151,28 @@ function WalletConnect({ onAddressChange }: WalletConnectProps) {
       {address ? (
         <>
           <p>Connected wallet:</p>
-          <p>{address}</p>
-          <button
-            type="button"
-            onClick={disconnectWallet}
+
+<div className="wallet-address-container">
+  <p className="wallet-address">{address}</p>
+
+  <button
+    type="button"
+    onClick={async () => {
+      try {
+        await navigator.clipboard.writeText(address)
+        setMessage('Wallet address copied successfully.')
+      } catch {
+        setMessage('Could not copy wallet address.')
+      }
+    }}
+  >
+    Copy Address
+  </button>
+</div>
+
+<button
+  type="button"
+  onClick={disconnectWallet}
             disabled={loading}
           >
             Disconnect Wallet
@@ -186,7 +204,19 @@ function WalletConnect({ onAddressChange }: WalletConnectProps) {
     >
       Check Blockchain
     </button>
-    {readResult && <p>{readResult}</p>}
+   {readResult && (
+  <div
+    className={`verification-result ${
+      readResult.startsWith('VERIFIED:')
+        ? 'verification-success'
+        : readResult.startsWith('VERIFICATION FAILED:')
+          ? 'verification-failed'
+          : 'verification-info'
+    }`}
+  >
+    <p>{readResult}</p>
+  </div>
+)}
   </>
 )}
     </section>

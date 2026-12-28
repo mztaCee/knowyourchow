@@ -111,19 +111,33 @@ useEffect(() => {
 
 
   const [showBatchForm, setShowBatchForm] = useState(false)
- const [events, setEvents] = useState<SupplyChainEvent[]>(() => {
-  const savedEvents = localStorage.getItem('knowyourchow_events')
+ const [events, setEvents] = useState<SupplyChainEvent[]>([])
+ useEffect(() => {
+  async function loadEvents() {
+    const { data, error } = await supabase
+      .from('supply_chain_events')
+      .select('*')
+      .order('occurred_at', { ascending: false })
 
-  if (savedEvents) {
-    try {
-      return JSON.parse(savedEvents) as SupplyChainEvent[]
-    } catch {
-      return []
+    if (error) {
+      console.error('Failed to load supply-chain events:', error.message)
+      return
     }
+
+    const loadedEvents: SupplyChainEvent[] = (data ?? []).map((event) => ({
+      id: event.id,
+      batchId: event.batch_id,
+      actor: event.actor,
+      location: event.location,
+      action: event.action,
+      timestamp: event.occurred_at,
+    }))
+
+    setEvents(loadedEvents)
   }
 
-  return []
-})
+  loadEvents()
+}, [])
 const activeShipments = batches.filter((batch) => {
   const batchEvents = events
     .filter((event) => event.batchId === batch.id)
@@ -135,11 +149,9 @@ const activeShipments = batches.filter((batch) => {
 
   return batchEvents[0]?.action === 'In transit'
 }).length
-
-useEffect(() => {
-  localStorage.setItem('knowyourchow_events', JSON.stringify(events))
-}, [events])
-
+const trackedBatches = batches.filter((batch) =>
+  events.some((event) => event.batchId === batch.id)
+).length
   const [showTrackingForm, setShowTrackingForm] = useState(false)
   const [showIncidentForm, setShowIncidentForm] = useState(false)
   const [showVerifyForm, setShowVerifyForm] = useState(false)
@@ -691,8 +703,13 @@ approvedBy: null,
       </thead>
       <tbody>
         {events
-          .filter((item) => item.batchId === verifiedBatch.id)
-          .map((item) => (
+  .filter((item) => item.batchId === verifiedBatch.id)
+  .sort(
+    (a, b) =>
+      new Date(a.timestamp).getTime() -
+      new Date(b.timestamp).getTime()
+  )
+  .map((item) => (
             <tr key={item.id}>
               <td>{item.action}</td>
               <td>{item.actor}</td>
@@ -737,10 +754,10 @@ approvedBy: null,
 </div>
 
           <div className="stat-card">
-            <span>Verified Products</span>
-            <h2>0</h2>
-            <small>Traceable product records</small>
-          </div>
+  <span>Tracked Batches</span>
+  <h2>{trackedBatches}</h2>
+  <small>Products with supply-chain activity</small>
+</div>
 
           <div className="stat-card">
   <span>Incident Reports</span>
@@ -762,10 +779,14 @@ approvedBy: null,
     {events.length === 0 ? (
       <p>No supply-chain activity recorded yet.</p>
     ) : (
-      events
-        .slice()
-        .reverse()
-        .slice(0, 3)
+     events
+  .slice()
+  .sort(
+    (a, b) =>
+      new Date(b.timestamp).getTime() -
+      new Date(a.timestamp).getTime()
+  )
+  .slice(0, 3)
         .map((item) => (
           <div className="activity-item" key={item.id}>
             <div className="activity-icon">📦</div>
@@ -855,6 +876,7 @@ approvedBy: null,
             <th>Origin</th>
             <th>Quantity</th>
             <th>Destination</th>
+            <th>Tracking Status</th>
             <th>QR Code</th>
           </tr>
         </thead>
@@ -863,6 +885,7 @@ approvedBy: null,
          
 {batches.map((batch) => (
   <tr key={batch.id}>
+    
     <td>
       <div className="copy-id-cell">
         <span>{batch.id}</span>
@@ -906,6 +929,34 @@ window.setTimeout(() => {
     <td>{batch.farmLocation}</td>
     <td>{batch.quantity} kg</td>
     <td>{batch.destination}</td>
+    {(() => {
+  const batchEvents = events
+    .filter((event) => event.batchId === batch.id)
+    .sort(
+      (a, b) =>
+        new Date(b.timestamp).getTime() -
+        new Date(a.timestamp).getTime()
+    )
+
+  const latestAction = batchEvents[0]?.action
+
+  const trackingStatus =
+    latestAction === 'In transit'
+      ? 'In Transit'
+      : latestAction === 'Received at destination'
+        ? 'Delivered'
+        : latestAction
+          ? 'Tracking Started'
+          : 'Not Tracked'
+
+  return (
+    <td>
+      <span className={`tracking-status ${trackingStatus.toLowerCase().replaceAll(' ', '-')}`}>
+        {trackingStatus}
+      </span>
+    </td>
+  )
+})()}
 
     <td>
       <button
@@ -1027,7 +1078,8 @@ window.setTimeout(() => {
               <td>{incident.description}</td>
               <td>
   <select
-    value={incident.status}
+  className={`incident-status-select ${incident.status.toLowerCase().replaceAll(' ', '-')}`}
+  value={incident.status}
     onChange={async (event) => {
       const newStatus = event.target.value
 
