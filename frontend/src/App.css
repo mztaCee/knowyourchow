@@ -1520,6 +1520,30 @@
   margin-bottom: 22px;
 }
 
+.recall-alert {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid var(--status-danger-border);
+  border-left-width: 4px;
+  border-radius: var(--radius-control);
+  background: var(--status-danger-bg);
+  color: var(--status-danger-text);
+}
+
+.recall-alert strong {
+  color: inherit;
+  font-size: 14px;
+}
+
+.recall-alert span {
+  color: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 .safety-stat {
   display: flex;
   align-items: center;

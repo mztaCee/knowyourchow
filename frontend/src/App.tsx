@@ -40,6 +40,25 @@ type IncidentReport = {
   approvedBy: string | null
 }
 
+function formatActivityTimestamp(timestamp: string | null | undefined) {
+  if (typeof timestamp !== 'string' || timestamp.trim() === '') {
+    return 'Date unavailable'
+  }
+
+  const date = new Date(timestamp)
+  if (Number.isNaN(date.getTime())) {
+    return 'Date unavailable'
+  }
+
+  return date.toLocaleString([], {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
+}
+
 function App() {
  const { user, role, loading, signOut } = useAuth()
   const [showLogin, setShowLogin] = useState(false)
@@ -63,6 +82,9 @@ const toggleTheme = () => {
  const [walletAddress, setWalletAddress] = useState<string | null>(null)
  console.log('Connected wallet:', walletAddress)
  const [incidents, setIncidents] = useState<IncidentReport[]>([])
+ const [incidentFetchState, setIncidentFetchState] = useState<
+   'loading' | 'success' | 'error'
+ >('loading')
  const [showProfileMenu, setShowProfileMenu] = useState(false)
  const [copiedId, setCopiedId] = useState<string | null>(null)
 
@@ -96,17 +118,19 @@ const toggleTheme = () => {
 
 useEffect(() => {
   async function loadIncidents() {
-    const { data, error } = await supabase
-      .from('incident_reports')
-      .select('*')
-      .order('created_at', { ascending: false })
+    try {
+      const { data, error } = await supabase
+        .from('incident_reports')
+        .select('*')
+        .order('created_at', { ascending: false })
 
-    if (error) {
-      console.error('Failed to load incidents:', error.message)
-      return
-    }
+      if (error) {
+        console.error('Failed to load incidents:', error.message)
+        setIncidentFetchState('error')
+        return
+      }
 
-    const loadedIncidents: IncidentReport[] = (data ?? []).map((incident) => ({
+      const loadedIncidents: IncidentReport[] = (data ?? []).map((incident) => ({
   id: incident.id,
   batchId: incident.batch_id,
   incidentType: incident.incident_type,
@@ -119,7 +143,12 @@ useEffect(() => {
   approvedBy: incident.approved_by,
 }))
 
-    setIncidents(loadedIncidents)
+      setIncidents(loadedIncidents)
+      setIncidentFetchState('success')
+    } catch (error) {
+      console.error('Failed to load incidents:', error)
+      setIncidentFetchState('error')
+    }
   }
 
   loadIncidents()
@@ -168,6 +197,16 @@ const activeShipments = batches.filter((batch) => {
 const trackedBatches = batches.filter((batch) =>
   events.some((event) => event.batchId === batch.id)
 ).length
+const recallIncidents = incidents.filter(
+  (incident) => incident.status === 'Recall Issued'
+)
+const recallBatchIds = [
+  ...new Set(
+    recallIncidents
+      .map((incident) => incident.batchId)
+      .filter((batchId) => batchId.trim() !== '')
+  ),
+]
   const [showTrackingForm, setShowTrackingForm] = useState(false)
   const [showIncidentForm, setShowIncidentForm] = useState(false)
   const [showVerifyForm, setShowVerifyForm] = useState(false)
@@ -800,8 +839,20 @@ approvedBy: null,
 
           <div className="stat-card">
   <span>Incident Reports</span>
-  <h2>{incidents.length}</h2>
-  <small>Reported safety concerns</small>
+  <h2>
+    {incidentFetchState === 'loading'
+      ? '...'
+      : incidentFetchState === 'error'
+        ? 'N/A'
+        : incidents.length}
+  </h2>
+  <small>
+    {incidentFetchState === 'loading'
+      ? 'Loading reports'
+      : incidentFetchState === 'error'
+        ? 'Report data unavailable'
+        : 'Reported safety concerns'}
+  </small>
 </div>
         </section>
 
@@ -812,7 +863,7 @@ approvedBy: null,
   <div className="panel">
     <div className="panel-heading">
       <h3>Recent Supply Chain Activity</h3>
-      <span>Live updates</span>
+      <span>Latest records</span>
     </div>
 
     {events.length === 0 ? (
@@ -835,12 +886,7 @@ approvedBy: null,
               <p>{item.actor} · {item.location}</p>
             </div>
 
-            <small>
-              {new Date(item.timestamp).toLocaleTimeString([], {
-                hour: '2-digit',
-                minute: '2-digit',
-              })}
-            </small>
+            <small>{formatActivityTimestamp(item.timestamp)}</small>
           </div>
         ))
     )}
@@ -853,45 +899,64 @@ approvedBy: null,
       <span>Incident monitoring</span>
     </div>
 
-    <div className="safety-stat">
-      <div className="safety-stat-icon investigation-icon">!</div>
-      <div>
-        <strong>
-          {incidents.filter(
-            (item) => item.status === 'Under Investigation'
-          ).length}
-        </strong>
-        <span>Under Investigation</span>
-      </div>
-    </div>
+    {incidentFetchState === 'loading' ? (
+      <p role="status">Loading food-safety data...</p>
+    ) : incidentFetchState === 'error' ? (
+      <p role="alert">
+        Food-safety data is unavailable because incident reports could not be
+        loaded.
+      </p>
+    ) : (
+      <>
+        {recallIncidents.length > 0 && (
+          <div className="recall-alert" role="status" aria-live="polite">
+            <strong>Recall status recorded</strong>
+            <span>
+              {recallIncidents.length} incident report
+              {recallIncidents.length === 1 ? ' is' : 's are'} marked Recall
+              Issued.
+            </span>
+            {recallBatchIds.length > 0 && (
+              <span>Batch ID(s): {recallBatchIds.join(', ')}</span>
+            )}
+          </div>
+        )}
 
-    <div className="safety-stat">
-      <div className="safety-stat-icon recall-icon">!</div>
-      <div>
-        <strong>
-          {incidents.filter(
-            (item) => item.status === 'Recall Issued'
-          ).length}
-        </strong>
-        <span>Recalls Issued</span>
-      </div>
-    </div>
+        <div className="safety-stat">
+          <div className="safety-stat-icon investigation-icon">!</div>
+          <div>
+            <strong>
+              {incidents.filter(
+                (item) => item.status === 'Under Investigation'
+              ).length}
+            </strong>
+            <span>Under Investigation</span>
+          </div>
+        </div>
 
-    <div className="safety-stat">
-      <div className="safety-stat-icon resolved-icon">✓</div>
-      <div>
-        <strong>
-          {incidents.filter(
-            (item) => item.status === 'Resolved'
-          ).length}
-        </strong>
-        <span>Resolved</span>
-      </div>
-    </div>
+        <div className="safety-stat">
+          <div className="safety-stat-icon recall-icon">!</div>
+          <div>
+            <strong>{recallIncidents.length}</strong>
+            <span>Recalls Issued</span>
+          </div>
+        </div>
 
-    <div className="safety-total">
-      Total reported incidents: <strong>{incidents.length}</strong>
-    </div>
+        <div className="safety-stat">
+          <div className="safety-stat-icon resolved-icon">✓</div>
+          <div>
+            <strong>
+              {incidents.filter((item) => item.status === 'Resolved').length}
+            </strong>
+            <span>Resolved</span>
+          </div>
+        </div>
+
+        <div className="safety-total">
+          Total reported incidents: <strong>{incidents.length}</strong>
+        </div>
+      </>
+    )}
   </div>
 </>
 
@@ -1117,7 +1182,13 @@ window.setTimeout(() => {
 <section className="panel incident-reports-panel">
   <h3>Food Safety Incident Reports</h3>
 
-  {incidents.length === 0 ? (
+  {incidentFetchState === 'loading' ? (
+    <p role="status">Loading incident reports...</p>
+  ) : incidentFetchState === 'error' ? (
+    <p role="alert">
+      Incident reports could not be loaded. Refresh the page to try again.
+    </p>
+  ) : incidents.length === 0 ? (
     <p>No incident reports recorded yet.</p>
   ) : (
     <>
