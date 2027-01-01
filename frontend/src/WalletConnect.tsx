@@ -188,11 +188,19 @@ function WalletConnect({ onAddressChange }: WalletConnectProps) {
         </button>
       )}
 
-      {message && <p>{message}</p>}
+      {message && (
+        <p role="status" aria-live="polite" aria-atomic="true">
+          {message}
+        </p>
+      )}
       {address && (
   <>
     <h4>Check On-Chain Batch</h4>
+    <label className="dashboard-visually-hidden" htmlFor="wallet-batch-id">
+      Batch ID to check on-chain
+    </label>
     <input
+      id="wallet-batch-id"
       value={batchId}
       onChange={(e) => setBatchId(e.target.value)}
       placeholder="Enter batch ID"
@@ -206,6 +214,9 @@ function WalletConnect({ onAddressChange }: WalletConnectProps) {
     </button>
    {readResult && (
   <div
+     role="status"
+     aria-live="polite"
+     aria-atomic="true"
     className={`verification-result ${
       readResult.startsWith('VERIFIED:')
         ? 'verification-success'

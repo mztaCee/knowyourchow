@@ -716,14 +716,27 @@ approvedBy: null,
 {events.filter((item) => item.batchId === verifiedBatch.id).length === 0 ? (
   <p>No supply-chain history available for this batch.</p>
 ) : (
-  <div className="table-container">
+  <>
+    <p className="table-scroll-hint" id="journey-table-scroll-hint">
+      Scroll horizontally to view all columns.
+    </p>
+    <div
+      className="table-container"
+      role="region"
+      aria-label={`Supply-chain journey for batch ${verifiedBatch.id}`}
+      aria-describedby="journey-table-scroll-hint"
+      tabIndex={0}
+    >
     <table>
+      <caption className="dashboard-visually-hidden">
+        Supply-chain journey for batch {verifiedBatch.id}
+      </caption>
       <thead>
         <tr>
-          <th>Action</th>
-          <th>Responsible Person</th>
-          <th>Location</th>
-          <th>Date & Time</th>
+          <th scope="col">Action</th>
+          <th scope="col">Responsible Person</th>
+          <th scope="col">Location</th>
+          <th scope="col">Date & Time</th>
         </tr>
       </thead>
       <tbody>
@@ -744,7 +757,8 @@ approvedBy: null,
           ))}
       </tbody>
     </table>
-  </div>
+    </div>
+  </>
 )}
 
         </div>
@@ -891,18 +905,31 @@ approvedBy: null,
   {batches.length === 0 ? (
     <p>No batches registered yet.</p>
   ) : (
-    <div className="table-container">
+    <>
+      <p className="table-scroll-hint" id="batch-table-scroll-hint">
+        Scroll horizontally to view all columns.
+      </p>
+      <div
+        className="table-container"
+        role="region"
+        aria-label="Registered food batches"
+        aria-describedby="batch-table-scroll-hint"
+        tabIndex={0}
+      >
       <table>
+        <caption className="dashboard-visually-hidden">
+          Registered food batches
+        </caption>
         <thead>
           <tr>
-            <th>Batch ID</th>
-            <th>Product</th>
-            <th>Farmer</th>
-            <th>Origin</th>
-            <th>Quantity</th>
-            <th>Destination</th>
-            <th>Tracking Status</th>
-            <th>QR Code</th>
+            <th scope="col">Batch ID</th>
+            <th scope="col">Product</th>
+            <th scope="col">Farmer</th>
+            <th scope="col">Origin</th>
+            <th scope="col">Quantity</th>
+            <th scope="col">Destination</th>
+            <th scope="col">Tracking Status</th>
+            <th scope="col">QR Code</th>
           </tr>
         </thead>
 
@@ -996,7 +1023,8 @@ window.setTimeout(() => {
 
         </tbody>
       </table>
-    </div>
+      </div>
+    </>
   )}
 </section>
 
@@ -1044,15 +1072,28 @@ window.setTimeout(() => {
   {events.length === 0 ? (
     <p>No supply-chain events recorded yet.</p>
   ) : (
-    <div className="table-container">
+    <>
+      <p className="table-scroll-hint" id="supply-history-table-scroll-hint">
+        Scroll horizontally to view all columns.
+      </p>
+      <div
+        className="table-container"
+        role="region"
+        aria-label="Supply chain history"
+        aria-describedby="supply-history-table-scroll-hint"
+        tabIndex={0}
+      >
       <table>
+        <caption className="dashboard-visually-hidden">
+          Supply chain history
+        </caption>
         <thead>
           <tr>
-            <th>Batch ID</th>
-            <th>Action</th>
-            <th>Responsible Person</th>
-            <th>Location</th>
-            <th>Date & Time</th>
+            <th scope="col">Batch ID</th>
+            <th scope="col">Action</th>
+            <th scope="col">Responsible Person</th>
+            <th scope="col">Location</th>
+            <th scope="col">Date & Time</th>
           </tr>
         </thead>
 
@@ -1068,7 +1109,8 @@ window.setTimeout(() => {
           ))}
         </tbody>
       </table>
-    </div>
+      </div>
+    </>
   )}
 </section>
 
@@ -1078,18 +1120,31 @@ window.setTimeout(() => {
   {incidents.length === 0 ? (
     <p>No incident reports recorded yet.</p>
   ) : (
-    <div className="table-container">
+    <>
+      <p className="table-scroll-hint" id="incident-table-scroll-hint">
+        Scroll horizontally to view all columns.
+      </p>
+      <div
+        className="table-container"
+        role="region"
+        aria-label="Food safety incident reports"
+        aria-describedby="incident-table-scroll-hint"
+        tabIndex={0}
+      >
       <table>
+        <caption className="dashboard-visually-hidden">
+          Food safety incident reports
+        </caption>
         <thead>
           <tr>
-            <th>Incident ID</th>
-            <th>Batch ID</th>
-            <th>Incident Type</th>
-            <th>Location</th>
-            <th>Description</th>
-           <th>Status</th>
-<th>Public Approval</th>
-<th>Date Reported</th>
+            <th scope="col">Incident ID</th>
+            <th scope="col">Batch ID</th>
+            <th scope="col">Incident Type</th>
+            <th scope="col">Location</th>
+            <th scope="col">Description</th>
+            <th scope="col">Status</th>
+            <th scope="col">Public Approval</th>
+            <th scope="col">Date Reported</th>
           </tr>
         </thead>
 
@@ -1104,6 +1159,7 @@ window.setTimeout(() => {
               <td>
   <select
   className={`incident-status-select ${incident.status.toLowerCase().replaceAll(' ', '-')}`}
+  aria-label={`Status for incident ${incident.id}`}
   value={incident.status}
     onChange={async (event) => {
       const newStatus = event.target.value
@@ -1228,7 +1284,8 @@ window.setTimeout(() => {
           ))}
         </tbody>
       </table>
-    </div>
+      </div>
+    </>
   )}
 </section>
 
