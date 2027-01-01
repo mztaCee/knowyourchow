@@ -355,6 +355,7 @@
 
   .sidebar {
     width: auto;
+    min-height: auto;
     padding: 18px;
   }
 
@@ -363,9 +364,9 @@
   }
 
   .sidebar nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
   }
 
   .nav-heading,
@@ -375,7 +376,8 @@
 
   .nav-link {
     margin: 0;
-    padding: 9px;
+    min-height: 44px;
+    padding: var(--space-2);
     font-size: 12px;
   }
 
@@ -384,7 +386,26 @@
   }
 
   .topbar {
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--space-4);
+    row-gap: var(--space-3);
+  }
+
+  .topbar > div:first-child {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .topbar .theme-toggle {
+    justify-self: start;
+  }
+
+  .topbar .user-profile {
+    grid-column: 2;
+    justify-self: end;
+    min-width: 0;
   }
 
   .welcome-banner {
@@ -1012,6 +1033,7 @@
 
 /* Generate QR button */
 .batches-panel tbody button {
+  min-height: 44px;
   padding: 9px 13px;
   border: 1px solid #c8dfce;
   border-radius: 7px;
@@ -1368,6 +1390,7 @@
 .profile-trigger {
   display: flex;
   align-items: center;
+  min-height: 44px;
   gap: 12px;
   border: none;
   background: transparent;
@@ -1549,9 +1572,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 27px;
-  height: 27px;
-  min-width: 27px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
   padding: 6px;
   margin: 0;
   border: 1px solid #dce9df;
