@@ -226,7 +226,7 @@
   display: block;
   font-size: 12px;
   font-weight: 600;
-  color: #78847b;
+  color: var(--text-secondary);
   letter-spacing: 0.2px;
 }
 
@@ -240,7 +240,7 @@
 
 .stat-card small {
   display: block;
-  color: #929c94;
+  color: var(--text-secondary);
   font-size: 11px;
   line-height: 1.5;
 }
@@ -272,7 +272,7 @@
 
 .panel-heading span {
   font-size: 10px;
-  color: #8b958d;
+  color: var(--text-secondary);
 }
 
 .activity-item {
@@ -298,14 +298,14 @@
 
 .activity-item p {
   font-size: 11px;
-  color: #89948b;
+  color: var(--text-secondary);
   margin-top: 5px;
 }
 
 .activity-item > small {
   margin-left: auto;
   font-size: 10px;
-  color: #66836e;
+  color: var(--text-secondary);
 }
 
 /* Quick actions */
@@ -327,7 +327,7 @@
 
 .page-footer {
   text-align: center;
-  color: #9aa39b;
+  color: var(--text-secondary);
   font-size: 11px;
   padding: 30px 0 10px;
 }
@@ -1928,11 +1928,10 @@
 [data-theme="dark"] .panel form:has(select[name="batchId"]) input,
 [data-theme="dark"] .panel form:has(select[name="batchId"]) select,
 [data-theme="dark"] .panel form:has(select[name="batchId"]) textarea,
-[data-theme="dark"] .wallet-panel input,
-[data-theme="dark"] .incident-reports-panel tbody select {
+[data-theme="dark"] .wallet-panel input {
   background: var(--input-bg);
   color: var(--text-primary);
-  border-color: var(--border-color);
+  border-color: var(--input-border);
 }
 [data-theme="dark"] .batch-form input::placeholder,
 [data-theme="dark"] .panel form:has(select[name="batchId"]) input::placeholder,
