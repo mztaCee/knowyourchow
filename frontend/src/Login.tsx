@@ -39,7 +39,13 @@ export default function Login({ theme, onToggleTheme }: LoginProps) {
         <div className="login-theme-row">
           <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
         </div>
-        <h1>KnowYourChow</h1>
+        <h1>
+          <img
+            src="/assets/kurch-logo.png"
+            alt="KnowYourChow (KURCH)"
+            className="login-logo"
+          />
+        </h1>
         <p>Food Traceability Platform</p>
 
         <h2>Operator Login</h2>
@@ -52,6 +58,7 @@ export default function Login({ theme, onToggleTheme }: LoginProps) {
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
+              autoComplete="username"
               placeholder="Enter your email"
               required
             />
@@ -63,6 +70,7 @@ export default function Login({ theme, onToggleTheme }: LoginProps) {
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
+              autoComplete="current-password"
               placeholder="Enter your password"
               required
             />

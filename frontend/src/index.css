@@ -59,7 +59,7 @@
 
   --input-bg: #ffffff;
   --input-text: var(--text-primary);
-  --input-border: var(--border-color);
+  --input-border: #77887b;
   --input-placeholder: #748174;
 
   --button-primary-bg: #21834b;
@@ -129,7 +129,7 @@
 
   --input-bg: #1c2920;
   --input-text: var(--text-primary);
-  --input-border: var(--border-color);
+  --input-border: #77887b;
   --input-placeholder: #a8b9aa;
 
   --button-primary-bg: #24613d;

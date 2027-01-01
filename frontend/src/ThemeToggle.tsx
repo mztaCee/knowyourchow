@@ -19,7 +19,17 @@ export default function ThemeToggle({
       aria-label={`Switch to ${nextTheme} mode`}
       aria-pressed={theme === 'dark'}
     >
-      {theme === 'light' ? '🌙 Dark mode' : '☀️ Light mode'}
+      {theme === 'light' ? (
+        <>
+          <span aria-hidden="true">🌙 </span>
+          Dark mode
+        </>
+      ) : (
+        <>
+          <span aria-hidden="true">☀️ </span>
+          Light mode
+        </>
+      )}
     </button>
   )
 }

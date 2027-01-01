@@ -31,6 +31,12 @@
   letter-spacing: -1px;
 }
 
+.login-logo {
+  display: block;
+  width: min(100%, 170px);
+  height: auto;
+}
+
 .login-theme-row {
   display: flex;
   justify-content: flex-end;
@@ -96,6 +102,12 @@
   box-shadow: 0 0 0 3px var(--focus-ring-soft);
 }
 
+.login-card input:focus-visible,
+.login-card button:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .login-card button {
   width: 100%;
   padding: 14px;
@@ -122,6 +134,15 @@
   margin: 0;
   color: var(--status-danger-text);
   font-size: 13px;
+}
+
+.login-card form .login-error {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--status-danger-border);
+  border-left-width: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--status-danger-bg);
+  color: var(--status-danger-text);
 }
 
 @media (max-width: 480px) {
@@ -156,7 +177,7 @@
 }
 [data-theme="dark"] .login-card input {
   background: var(--input-bg);
-  border-color: var(--border-color);
+  border-color: var(--input-border);
   color: var(--text-primary);
 }
 [data-theme="dark"] .login-card input::placeholder {
@@ -165,4 +186,8 @@
 [data-theme="dark"] .login-card input:focus {
   border-color: var(--brand-primary);
   box-shadow: 0 0 0 3px var(--focus-ring-soft);
+}
+
+[data-theme="dark"] .login-card form .login-error {
+  color: var(--status-danger-text);
 }

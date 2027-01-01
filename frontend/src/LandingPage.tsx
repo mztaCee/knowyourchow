@@ -34,7 +34,7 @@ export default function LandingPage({
   />
 </a>
 
-        <nav className="landing-nav">
+        <nav className="landing-nav" aria-label="Primary navigation">
           <a href="#home">Home</a>
           <a href="#how-it-works">How it works</a>
           <a href="#trace">Trace food</a>
@@ -53,7 +53,7 @@ export default function LandingPage({
 
           <h1>
             Know what you eat.
-            <br />
+            <br className="hero-heading-break" />
             <span>Know where it comes from.</span>
           </h1>
 
@@ -106,7 +106,11 @@ export default function LandingPage({
         </div>
 
         <form className="trace-form" onSubmit={handleTrace}>
+          <label className="visually-hidden" htmlFor="batch-id">
+            Product batch ID
+          </label>
           <input
+            id="batch-id"
             name="batchId"
             placeholder="Enter product batch ID"
             required
@@ -121,25 +125,25 @@ export default function LandingPage({
 
         <div className="how-grid">
           <article>
-            <span>🌱</span>
+            <span aria-hidden="true">🌱</span>
             <h3>Register</h3>
             <p>Food batches are registered with their origin and harvest details.</p>
           </article>
 
           <article>
-            <span>🚚</span>
+            <span aria-hidden="true">🚚</span>
             <h3>Track</h3>
             <p>Supply-chain operators record each movement and handover.</p>
           </article>
 
           <article>
-            <span>🛡️</span>
+            <span aria-hidden="true">🛡️</span>
             <h3>Verify</h3>
             <p>Product fingerprints can be checked against records on Stellar.</p>
           </article>
 
           <article>
-            <span>📱</span>
+            <span aria-hidden="true">📱</span>
             <h3>Discover</h3>
             <p>Consumers scan a QR code to view a product's public passport.</p>
           </article>
