@@ -2,9 +2,14 @@
 import { useState } from 'react'
 import { useAuth } from './AuthContext'
 import './Login.css'
+import ThemeToggle, { type Theme } from './ThemeToggle'
 
+type LoginProps = {
+  theme: Theme
+  onToggleTheme: () => void
+}
 
-export default function Login() {
+export default function Login({ theme, onToggleTheme }: LoginProps) {
   const { signIn } = useAuth()
 
   const [email, setEmail] = useState('')
@@ -31,6 +36,9 @@ export default function Login() {
   return (
     <main className="login-container">
       <section className="login-card">
+        <div className="login-theme-row">
+          <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
+        </div>
         <h1>KnowYourChow</h1>
         <p>Food Traceability Platform</p>
 

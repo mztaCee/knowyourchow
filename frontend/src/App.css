@@ -4,9 +4,9 @@
 .app-container {
   display: flex;
   min-height: 100vh;
-  background: #f5f7f4;
-  color: #26352b;
-  font-family: Arial, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
 }
 
 
@@ -16,7 +16,7 @@
   width: 260px;
   min-height: 100vh;
   box-sizing: border-box;
-  background: #123c2a;
+  background: var(--surface-sidebar);
   color: #ffffff;
   padding: 30px 18px 22px;
   display: flex;
@@ -124,7 +124,7 @@
 .main-content {
   flex: 1;
   min-width: 0;
-  padding: 32px 40px;
+  padding: var(--space-8) var(--space-10);
 }
 
 .topbar {
@@ -137,11 +137,11 @@
 .topbar h1 {
   font-size: 27px;
   margin: 0 0 7px;
-  color: #193d2a;
+  color: var(--text-primary);
 }
 
 .topbar p {
-  color: #78847b;
+  color: var(--text-secondary);
   font-size: 13px;
 }
 
@@ -205,11 +205,11 @@
 }
 /* Dashboard statistic cards */
 .stat-card {
-  background: #ffffff;
-  padding: 24px;
-  border: 1px solid #e7ece7;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(25, 60, 38, 0.03);
+  background: var(--surface-card);
+  padding: var(--space-6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
@@ -231,7 +231,7 @@
 }
 
 .stat-card h2 {
-  color: #205b39;
+  color: var(--brand-strong);
   font-size: 31px;
   font-weight: 700;
   margin: 14px 0 6px;
@@ -252,14 +252,14 @@
 }
 
 .panel {
-  background: white;
-  padding: 24px;
-  border: 1px solid #e7ece7;
-  border-radius: 10px;
+  background: var(--surface-panel);
+  padding: var(--space-6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
 }
 
 .panel h3 {
-  color: #244431;
+  color: var(--text-primary);
   font-size: 16px;
   margin: 0 0 22px;
 }
@@ -287,7 +287,7 @@
   width: 38px;
   height: 38px;
   border-radius: 8px;
-  background: #edf5ed;
+  background: var(--brand-subtle);
   display: grid;
   place-items: center;
 }
@@ -311,18 +311,18 @@
 /* Quick actions */
 .quick-actions button {
   width: 100%;
-  padding: 12px;
+  padding: var(--space-3);
   margin-bottom: 10px;
-  background: #f0f6f0;
-  color: #285a39;
-  border: 1px solid #dce9dc;
-  border-radius: 7px;
+  background: var(--brand-subtle);
+  color: var(--brand-strong);
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-control);
   text-align: left;
   cursor: pointer;
 }
 
 .quick-actions button:hover {
-  background: #e1efe1;
+  background: var(--surface-hover);
 }
 
 .page-footer {
@@ -431,17 +431,17 @@
 
 .batch-form input {
   width: 100%;
-  padding: 12px;
+  padding: var(--space-3);
   border: 1px solid #dce5dc;
   border-radius: 7px;
-  background: #fafcf9;
-  color: #26352b;
+  background: var(--input-bg);
+  color: var(--input-text);
   outline: none;
 }
 
 .batch-form input:focus {
-  border-color: #286345;
-  box-shadow: 0 0 0 3px rgba(40, 99, 69, 0.1);
+  border-color: var(--focus-ring);
+  box-shadow: 0 0 0 3px var(--focus-ring-soft);
 }
 
 .form-actions {
@@ -452,17 +452,17 @@
 }
 
 .form-actions button {
-  padding: 12px 20px;
+  padding: var(--space-3) var(--space-5);
   border-radius: 7px;
-  border: 1px solid #286345;
-  background: #1d5639;
-  color: white;
+  border: 1px solid var(--button-primary-bg);
+  background: var(--button-primary-bg);
+  color: var(--button-primary-text);
   font-size: 13px;
 }
 
 .form-actions button[type="button"] {
-  background: white;
-  color: #285a39;
+  background: var(--button-secondary-bg);
+  color: var(--button-secondary-text);
 }
 
 .form-actions button:hover {
@@ -1599,10 +1599,26 @@
 /* Center only the public food passport */
 .public-passport-page {
   display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
   min-height: 100vh;
   padding: 40px 20px;
+}
+
+.passport-theme-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: 850px;
+  margin-bottom: var(--space-3);
+}
+
+.passport-loading,
+.passport-empty-state {
+  width: 100%;
+  max-width: 850px;
+  text-align: center;
 }
 
 .public-passport-page .batches-panel {
@@ -1620,23 +1636,27 @@
 }
 
 .tracking-status.not-tracked {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+  border: 1px solid var(--status-warning-border);
 }
 
 .tracking-status.in-transit {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: var(--status-info-bg);
+  color: var(--status-info-text);
+  border: 1px solid var(--status-info-border);
 }
 
 .tracking-status.delivered {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+  border: 1px solid var(--status-success-border);
 }
 
 .tracking-status.tracking-started {
-  background: #f3e8ff;
-  color: #7e22ce;
+  background: var(--status-neutral-bg);
+  color: var(--status-neutral-text);
+  border: 1px solid var(--status-neutral-border);
 }
 /* Incident report status styling */
 .incident-status-select {
@@ -1650,21 +1670,21 @@
 }
 
 .incident-status-select.under-investigation {
-  background: #fef3c7;
-  color: #92400e;
-  border-color: #fcd34d;
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+  border-color: var(--status-warning-border);
 }
 
 .incident-status-select.recall-issued {
-  background: #fee2e2;
-  color: #991b1b;
-  border-color: #fca5a5;
+  background: var(--status-danger-bg);
+  color: var(--status-danger-text);
+  border-color: var(--status-danger-border);
 }
 
 .incident-status-select.resolved {
-  background: #dcfce7;
-  color: #166534;
-  border-color: #86efac;
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+  border-color: var(--status-success-border);
 }
 /* Incident public approval styling */
 .approval-actions {
@@ -1685,13 +1705,13 @@
 }
 
 .approval-approved {
-  background: #dcfce7;
-  color: #166534;
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
 }
 
 .approval-pending {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
 }
 
 .approval-actions button {
@@ -1773,4 +1793,332 @@
 
 .verification-info p {
   color: #374151;
+}
+/* KURCH theme toggle */
+.theme-toggle {
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-control);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color var(--transition-control), border-color var(--transition-control), color var(--transition-control);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.theme-toggle:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--brand-primary);
+}
+
+
+/* KURCH DARK THEME — dashboard and public passport */
+[data-theme="dark"] .app-container,
+[data-theme="dark"] .public-passport-page {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .topbar h1,
+[data-theme="dark"] .panel h3,
+[data-theme="dark"] .batches-panel h3,
+[data-theme="dark"] .supply-history-panel h3,
+[data-theme="dark"] .incident-reports-panel h3,
+[data-theme="dark"] .wallet-panel h3,
+[data-theme="dark"] .wallet-panel h4,
+[data-theme="dark"] .safety-stat strong,
+[data-theme="dark"] .safety-total strong,
+[data-theme="dark"] .timeline-content h3,
+[data-theme="dark"] .qr-header h2 {
+  color: var(--text-primary);
+}
+[data-theme="dark"] .topbar p,
+[data-theme="dark"] .batch-form > p,
+[data-theme="dark"] .stat-card span,
+[data-theme="dark"] .stat-card small,
+[data-theme="dark"] .panel-heading span,
+[data-theme="dark"] .activity-item p,
+[data-theme="dark"] .activity-item > small,
+[data-theme="dark"] .page-footer,
+[data-theme="dark"] .wallet-panel p,
+[data-theme="dark"] .safety-stat span,
+[data-theme="dark"] .safety-total,
+[data-theme="dark"] .timeline-date,
+[data-theme="dark"] .timeline-empty,
+[data-theme="dark"] .qr-header p,
+[data-theme="dark"] .qr-instruction {
+  color: var(--text-secondary);
+}
+[data-theme="dark"] .avatar {
+  background: var(--bg-tertiary);
+  color: var(--brand-primary);
+}
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .panel,
+[data-theme="dark"] .batches-panel,
+[data-theme="dark"] .supply-history-panel,
+[data-theme="dark"] .incident-reports-panel,
+[data-theme="dark"] .wallet-panel,
+[data-theme="dark"] .food-safety-overview,
+[data-theme="dark"] .timeline-content {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .stat-card h2,
+[data-theme="dark"] .batches-panel tbody td:first-child,
+[data-theme="dark"] .supply-history-panel tbody td:first-child,
+[data-theme="dark"] .supply-history-panel tbody td:nth-child(2),
+[data-theme="dark"] .incident-reports-panel tbody td:first-child,
+[data-theme="dark"] .incident-reports-panel tbody td:nth-child(2) {
+  color: var(--brand-primary);
+}
+[data-theme="dark"] .activity-item,
+[data-theme="dark"] .safety-stat {
+  border-color: var(--border-color);
+}
+[data-theme="dark"] .activity-icon,
+[data-theme="dark"] .quick-actions button,
+[data-theme="dark"] .qr-batch-details,
+[data-theme="dark"] .wallet-panel .wallet-address,
+[data-theme="dark"] .safety-total {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .quick-actions button {
+  border-color: var(--border-color);
+}
+[data-theme="dark"] .quick-actions button:hover {
+  background: var(--surface-hover);
+  border-color: var(--brand-primary);
+}
+[data-theme="dark"] .batch-form label,
+[data-theme="dark"] .panel form:has(select[name="batchId"]) label {
+  color: var(--text-primary);
+}
+[data-theme="dark"] .batch-form input,
+[data-theme="dark"] .panel form:has(select[name="batchId"]) input,
+[data-theme="dark"] .panel form:has(select[name="batchId"]) select,
+[data-theme="dark"] .panel form:has(select[name="batchId"]) textarea,
+[data-theme="dark"] .wallet-panel input,
+[data-theme="dark"] .incident-reports-panel tbody select {
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+[data-theme="dark"] .batch-form input::placeholder,
+[data-theme="dark"] .panel form:has(select[name="batchId"]) input::placeholder,
+[data-theme="dark"] .panel form:has(select[name="batchId"]) textarea::placeholder,
+[data-theme="dark"] .wallet-panel input::placeholder {
+  color: var(--text-secondary);
+}
+[data-theme="dark"] .form-actions button[type="button"],
+[data-theme="dark"] .panel form:has(select[name="batchId"]) button:last-child {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+[data-theme="dark"] .batches-panel .table-container,
+[data-theme="dark"] .supply-history-panel .table-container,
+[data-theme="dark"] .incident-reports-panel .table-container {
+  border-color: var(--border-color);
+}
+[data-theme="dark"] .batches-panel thead th,
+[data-theme="dark"] .supply-history-panel thead th,
+[data-theme="dark"] .incident-reports-panel thead th {
+  background: var(--surface-table-header);
+  color: var(--text-inverse);
+}
+[data-theme="dark"] .batches-panel tbody td,
+[data-theme="dark"] .supply-history-panel tbody td,
+[data-theme="dark"] .incident-reports-panel tbody td {
+  color: var(--text-primary);
+  border-color: var(--border-color);
+}
+[data-theme="dark"] .batches-panel tbody tr:nth-child(even),
+[data-theme="dark"] .supply-history-panel tbody tr:nth-child(even),
+[data-theme="dark"] .incident-reports-panel tbody tr:nth-child(even) {
+  background: var(--surface-table-row-alt);
+}
+[data-theme="dark"] .batches-panel tbody tr:hover,
+[data-theme="dark"] .supply-history-panel tbody tr:hover,
+[data-theme="dark"] .incident-reports-panel tbody tr:hover {
+  background: var(--surface-hover);
+}
+[data-theme="dark"] .batches-panel tbody button,
+[data-theme="dark"] .batches-panel .copy-id-cell .copy-id-button {
+  background: var(--bg-tertiary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .timeline-content p {
+  color: var(--text-primary);
+}
+[data-theme="dark"] .timeline-empty {
+  color: var(--text-secondary);
+  border-color: var(--border-color);
+}
+[data-theme="dark"] .qr-display {
+  background: #ffffff;
+  border-color: var(--border-color);
+}
+[data-theme="dark"] .qr-batch-details {
+  border: 1px solid var(--border-color);
+}
+[data-theme="dark"] .profile-trigger {
+  color: var(--text-primary);
+}
+[data-theme="dark"] .profile-dropdown {
+  background: var(--bg-secondary);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .profile-dropdown-header,
+[data-theme="dark"] .profile-detail {
+  border-color: var(--border-color);
+}
+[data-theme="dark"] .profile-dropdown-header strong,
+[data-theme="dark"] .profile-detail strong {
+  color: var(--text-primary);
+}
+[data-theme="dark"] .profile-dropdown-header span,
+[data-theme="dark"] .profile-detail span {
+  color: var(--text-secondary);
+}
+[data-theme="dark"] .verification-info {
+  background: var(--status-info-bg);
+  border-color: var(--status-info-border);
+}
+[data-theme="dark"] .verification-info p {
+  color: var(--status-info-text);
+}
+[data-theme="dark"] .verification-success {
+  background: var(--status-success-bg);
+  border-color: var(--status-success-border);
+}
+[data-theme="dark"] .verification-success p {
+  color: var(--status-success-text);
+}
+[data-theme="dark"] .verification-failed {
+  background: var(--status-danger-bg);
+  border-color: var(--status-danger-border);
+}
+[data-theme="dark"] .verification-failed p {
+  color: var(--status-danger-text);
+}
+[data-theme="dark"] .sidebar {
+  background: var(--surface-sidebar);
+}
+[data-theme="dark"] .welcome-banner {
+  background: linear-gradient(120deg, var(--surface-welcome-start), var(--surface-welcome-end));
+}
+
+/* Shared component tokens keep existing layouts while aligning visual surfaces. */
+.stat-card,
+.panel,
+.batches-panel,
+.supply-history-panel,
+.incident-reports-panel,
+.wallet-panel,
+.food-safety-overview,
+.timeline-content,
+.profile-dropdown {
+  background: var(--surface-card);
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  color: var(--text-primary);
+}
+
+.batch-form input,
+.panel form:has(select[name="batchId"]) input,
+.panel form:has(select[name="batchId"]) select,
+.panel form:has(select[name="batchId"]) textarea,
+.wallet-panel input,
+.incident-reports-panel tbody select {
+  background: var(--input-bg);
+  border-color: var(--input-border);
+  border-radius: var(--radius-control);
+  color: var(--input-text);
+}
+
+.batch-form input::placeholder,
+.panel form:has(select[name="batchId"]) input::placeholder,
+.panel form:has(select[name="batchId"]) textarea::placeholder,
+.wallet-panel input::placeholder {
+  color: var(--input-placeholder);
+}
+
+.batches-panel thead th,
+.supply-history-panel thead th,
+.incident-reports-panel thead th {
+  background: var(--surface-table-header);
+  color: var(--text-inverse);
+}
+
+.batches-panel tbody td,
+.supply-history-panel tbody td,
+.incident-reports-panel tbody td {
+  border-color: var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.batches-panel tbody tr:nth-child(even),
+.supply-history-panel tbody tr:nth-child(even),
+.incident-reports-panel tbody tr:nth-child(even) {
+  background: var(--surface-table-row-alt);
+}
+
+.form-actions button,
+.panel form:has(select[name="batchId"]) button,
+.quick-actions button,
+.theme-toggle,
+.batches-panel tbody button,
+.wallet-panel button,
+.approval-actions button,
+.incident-status-select {
+  border-radius: var(--radius-control);
+  transition: background-color var(--transition-control), border-color var(--transition-control), color var(--transition-control);
+}
+
+.tracking-status,
+.approval-approved,
+.approval-pending {
+  border-radius: var(--radius-pill);
+}
+
+.quick-actions button {
+  background: var(--brand-subtle);
+  border-color: var(--brand-border);
+  color: var(--brand-strong);
+}
+
+.form-actions button,
+.panel form:has(select[name="batchId"]) button:not(:last-child) {
+  background: var(--button-primary-bg);
+  border-color: var(--button-primary-bg);
+  color: var(--button-primary-text);
+}
+
+.form-actions button[type="button"],
+.panel form:has(select[name="batchId"]) button:last-child {
+  background: var(--button-secondary-bg);
+  border-color: var(--button-secondary-border);
+  color: var(--button-secondary-text);
+}
+
+.theme-toggle {
+  background: var(--button-secondary-bg);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.theme-toggle:hover {
+  background: var(--button-secondary-hover);
+  border-color: var(--brand-primary);
 }

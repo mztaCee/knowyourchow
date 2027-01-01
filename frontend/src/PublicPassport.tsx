@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import { readBatchHash, generateBatchHash } from './stellar'
 import './App.css'
+import ThemeToggle, { type Theme } from './ThemeToggle'
 
 type Batch = {
   id: string
@@ -24,8 +25,12 @@ type SupplyChainEvent = {
 
 export default function PublicPassport({
   batchId,
+  theme,
+  onToggleTheme,
 }: {
   batchId: string
+  theme: Theme
+  onToggleTheme: () => void
 }) {
   const [batch, setBatch] = useState<Batch | null>(null)
   const [events, setEvents] = useState<SupplyChainEvent[]>([])
@@ -37,6 +42,11 @@ const [verificationStatus, setVerificationStatus] = useState<
 >('checking')
 
 const [verificationMessage, setVerificationMessage] = useState('')
+const themeControl = (
+  <div className="passport-theme-toolbar">
+    <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
+  </div>
+)
 
   useEffect(() => {
     async function loadPassport() {
@@ -157,29 +167,34 @@ if (incidentError) {
 
   if (loading) {
     return (
-  <main className="app-container public-passport-page">
-    Loading product passport...
-  </main>
+      <main className="app-container public-passport-page">
+        {themeControl}
+        <p className="passport-loading">Loading product passport...</p>
+      </main>
 )
   }
 
   if (error || !batch) {
     return (
-  <main className="app-container public-passport-page">
-        <img
-  src="/assets/kurch-logo.png"
-  alt="KURCH"
-  className="passport-logo"
-/>
-        <h2>Product not found</h2>
-        <p>{error || 'This product batch could not be found.'}</p>
+      <main className="app-container public-passport-page">
+        {themeControl}
+        <section className="passport-empty-state">
+          <img
+            src="/assets/kurch-logo.png"
+            alt="KURCH"
+            className="passport-logo"
+          />
+          <h2>Product not found</h2>
+          <p>{error || 'This product batch could not be found.'}</p>
+        </section>
       </main>
     )
   }
 
   return (
-  <main className="app-container public-passport-page">
-    <section className="panel batches-panel">
+    <main className="app-container public-passport-page">
+      {themeControl}
+      <section className="panel batches-panel">
         <img
   src="/assets/kurch-logo.png"
   alt="KURCH"
@@ -292,5 +307,5 @@ if (incidentError) {
 )}
       </section>
     </main>
-     )
+  )
 }

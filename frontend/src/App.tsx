@@ -3,6 +3,7 @@ import WalletConnect from './WalletConnect'
 import Login from './Login'
 import LandingPage from './LandingPage'
 import PublicPassport from './PublicPassport'
+import ThemeToggle from './ThemeToggle'
 import { useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import { registerBatchOnChain } from './stellar'
@@ -42,6 +43,21 @@ type IncidentReport = {
 function App() {
  const { user, role, loading, signOut } = useAuth()
   const [showLogin, setShowLogin] = useState(false)
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+  const savedTheme = localStorage.getItem('kurch-theme')
+  return savedTheme === 'dark' ? 'dark' : 'light'
+})
+
+useEffect(() => {
+  document.documentElement.dataset.theme = theme
+  localStorage.setItem('kurch-theme', theme)
+}, [theme])
+
+const toggleTheme = () => {
+  setTheme((currentTheme) =>
+    currentTheme === 'light' ? 'dark' : 'light'
+  )
+}
   const batchIdFromUrl = new URLSearchParams(window.location.search).get('batch')
  const [batches, setBatches] = useState<Batch[]>([])
  const [walletAddress, setWalletAddress] = useState<string | null>(null)
@@ -182,17 +198,25 @@ if (loading) {
 }
 
 if (batchIdFromUrl) {
-  return <PublicPassport batchId={batchIdFromUrl} />
+  return (
+    <PublicPassport
+      batchId={batchIdFromUrl}
+      theme={theme}
+      onToggleTheme={toggleTheme}
+    />
+  )
 }
 
 if (!user) {
   if (showLogin) {
-    return <Login />
+    return <Login theme={theme} onToggleTheme={toggleTheme} />
   }
 
   return (
     <LandingPage
       onOperatorLogin={() => setShowLogin(true)}
+      theme={theme}
+      onToggleTheme={toggleTheme}
     />
   )
 }
@@ -260,6 +284,7 @@ if (!role) {
             <h1>Overview</h1>
             <p>Welcome to your food traceability dashboard.</p>
           </div>
+          <ThemeToggle theme={theme} onToggleTheme={toggleTheme} />
          <div className="user-profile">
   <button
     type="button"

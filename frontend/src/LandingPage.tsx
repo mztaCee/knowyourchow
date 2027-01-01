@@ -1,11 +1,16 @@
 import './LandingPage.css'
+import ThemeToggle, { type Theme } from './ThemeToggle'
 
 type LandingPageProps = {
   onOperatorLogin: () => void
+  theme: Theme
+  onToggleTheme: () => void
 }
 
 export default function LandingPage({
   onOperatorLogin,
+  theme,
+  onToggleTheme,
 }: LandingPageProps) {
   function handleTrace(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -33,6 +38,7 @@ export default function LandingPage({
           <a href="#home">Home</a>
           <a href="#how-it-works">How it works</a>
           <a href="#trace">Trace food</a>
+          <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
           <button onClick={onOperatorLogin}>
             Operator Login
           </button>
